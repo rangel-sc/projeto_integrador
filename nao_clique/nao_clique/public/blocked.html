@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acesso bloqueado — Não Clique</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="logo.svg" alt="Não Clique">
+    <div class="pill" id="blockBadge">Proteção ativa</div>
+    <h1>Este site foi bloqueado</h1>
+    <p class="lead">Respire fundo. Esse impulso é passageiro, e você não precisa enfrentá-lo sozinho.</p>
+
+    <div class="breath-box" id="breathBox">
+      <div class="breath-circle" id="breathCircle">4s</div>
+      <div class="breath-info">
+        <strong id="breathTitle">Pausa de 12 segundos</strong>
+        <span id="breathStep">Clique ao lado para guiar sua respiração agora.</span>
+      </div>
+      <button type="button" class="btn secondary" id="breathBtn">Respirar</button>
+    </div>
+
+    <div class="support-box" id="supportBox">
+      Se estiver difícil lidar com esse gatilho agora, entre em contato com o seu psicólogo.
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="safeBack">Voltar para segurança</button>
+      <button type="button" class="btn ghost" id="closeTab">Fechar aba</button>
+    </div>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

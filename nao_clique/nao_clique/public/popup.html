@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Não Clique</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand"><img src="logo.svg" alt="Não Clique"><span>Extensão do navegador</span></header>
+
+  <section class="status">
+    <div class="ok">Proteção local ativa</div>
+    <p class="muted">Sites adultos, pesquisas e imagens conforme as regras habilitadas.</p>
+  </section>
+
+  <section class="counters" aria-label="Hoje">
+    <div class="eyebrow">Hoje neste navegador</div>
+    <div class="row"><span>Sites bloqueados</span><strong id="sites">0</strong></div>
+    <div class="row"><span>Pesquisas bloqueadas</span><strong id="searches">0</strong></div>
+    <div class="row"><span>Imagens ocultadas</span><strong id="images">0</strong></div>
+  </section>
+
+  <section id="unlinked" hidden>
+    <div class="box">
+      <strong>Compartilhamento desativado</strong>
+      <p class="muted">Leia e confirme o consentimento antes de vincular ao profissional.</p>
+    </div>
+    <label for="code">Código de vínculo</label>
+    <input id="code" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX">
+    <label class="check">
+      <input id="consent" type="checkbox">
+      <span>Aceito compartilhar com meu psicólogo apenas data, horário, tipo e domínio dos bloqueios. Nunca o endereço completo, o texto pesquisado nem imagens.</span>
+    </label>
+    <div id="pairError" class="error" role="alert"></div>
+    <button id="pair" class="primary" type="button" disabled>Aguardando consentimento</button>
+  </section>
+
+  <section id="linked" hidden>
+    <div class="box linked">
+      <strong>Compartilhamento ativo</strong>
+      <p>Acompanhado por <b id="psyName"></b></p>
+      <p class="muted" id="clinic"></p>
+      <p class="muted small" id="syncInfo"></p>
+    </div>
+    <div id="unlinkError" class="error" role="alert"></div>
+    <button id="unlink" class="secondary" type="button">Encerrar vínculo</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

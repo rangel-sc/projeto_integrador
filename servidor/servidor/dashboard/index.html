@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Não Clique — Painel do psicólogo</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="public">
+  <div class="app">
+    <aside class="sidebar no-print">
+      <a class="logo" href="#/patients"><img src="assets/logo.svg" alt="Não Clique"></a>
+      <div class="eyebrow">Área do psicólogo</div>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#/patients" data-nav="patients">Pacientes</a>
+        <a href="#/attempts" data-nav="attempts">Histórico de tentativas</a>
+        <a href="#/reports" data-nav="reports">Relatórios</a>
+      </nav>
+      <div class="privacy-note">
+        <strong>Cuidado com privacidade</strong>
+        <p>Acesso restrito aos seus pacientes e aos dados consentidos.</p>
+      </div>
+      <div class="sidebar-user">
+        <strong id="whoName"></strong>
+        <span class="small muted" id="whoRole"></span>
+        <button id="logout" class="link" type="button">Sair</button>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar no-print" id="topbar">
+        <div class="crumbs" id="crumbs"></div>
+        <span class="restricted">Acesso profissional restrito</span>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <footer class="footer no-print">Não Clique · Apoio ao acompanhamento.</footer>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

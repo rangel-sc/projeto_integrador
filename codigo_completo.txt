@@ -1,0 +1,3082 @@
+﻿=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\lists\adult-domains.json ===
+["pornhub.com","xvideos.com","xnxx.com","xhamster.com","redtube.com","erome.com","spankwire.com","tube8.com","youporn.com","tnaflix.com","keezmovies.com","beeg.com","porn.com","fapdu.com","hclips.com","porndig.com","pornhd.com","pornrabbit.com","pornhd.net","pornhd.org","pornhd.tv","pornhd.xxx","pornhd.me","pornhd.co","pornhd.info","pornhd.biz","pornhd.pro","pornhd.cc","pornhd.ws","pornhd.mobi","pornhd.tv","pornhd.xxx","pornhd.net","pornhd.org","pornhd.co.uk","pornhd.ca","pornhd.au","pornhd.nz","pornhd.ie","pornhd.in","pornhd.pk","pornhd.ph","pornhd.sg","pornhd.my","pornhd.id","pornhd.th","pornhd.vn"]
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\lists\search-terms.json ===
+["porn*","xxx","nsfw","nudes","nude*","hentai","onlyfans","pornhub","xvideos","xnxx","xhamster","redtube","chaturbate","camgirl*","cam girl*","sexcam*","putaria","suruba*","orgia*","sexo explicito","sexo oral","sexo anal","masturba*","punheta*","boquete*","buceta*","xereca*","xoxota*","siririca*","gozada*","sexo+video*|foto*|gratis|amador*|ao vivo|gostosa*","foto*|imagem|imagens|video*|mulher*|homem*|homens|gata*|novinha*|esposa*|menina*|menino*|adolescente*+nu|nua|nuas|nus|nuo|nuos|pelad*","blowjob*","milf","creampie*","cumshot*","hardcore","anal+sex","sex+video*|tape|cam|cams|chat","naked+girl*|women|woman|men|man|boy*|teen*"]
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\rules\rules.json ===
+[{"id":1,"priority":2,"action":{"type":"redirect","redirect":{"extensionPath":"/blocked.html"}},"condition":{"requestDomains":["pornhub.com","xvideos.com","xnxx.com","xhamster.com","redtube.com"],"resourceTypes":["main_frame"]}},{"id":2,"priority":1,"action":{"type":"block"},"condition":{"requestDomains":["pornhub.com","xvideos.com","xnxx.com","xhamster.com","redtube.com"],"resourceTypes":["sub_frame","image","media","script","stylesheet","font","xmlhttprequest","ping","other"]}},{"id":3,"priority":1,"action":{"type":"block"},"condition":{"requestDomains":["doubleclick.net","googlesyndication.com","googleadservices.com","adservice.google.com","adnxs.com"],"domainType":"thirdParty","resourceTypes":["sub_frame","image","media","script","stylesheet","font","xmlhttprequest","ping","other"]}}]
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\blocked-search.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesquisa bloqueada</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.svg" alt="NÃ£o Clique">
+    <h1>Esta pesquisa foi bloqueada</h1>
+    <p>Respire fundo. Esse impulso passa, e vocÃª nÃ£o precisa enfrentÃ¡-lo sozinho.</p>
+    <p>Se estiver difÃ­cil, entre em contato com o seu psicÃ³logo.</p>
+  </main>
+</body>
+</html>
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\blocked.css ===
+:root { color-scheme: light; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 Inter, "Segoe UI", system-ui, sans-serif; background: #f7f7f9; color: #24202c; }
+main { max-width: 460px; margin: 24px; padding: 36px 32px; text-align: center; background: #fff; border: 1px solid #e8e5ee; border-radius: 18px; }
+.logo { width: 150px; height: auto; margin-bottom: 18px; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+p { margin: 0 0 .75rem; color: #6f6b7a; }
+p:last-child { background: #efe8f8; color: #6b3fa0; border-radius: 12px; padding: 12px; margin-top: 1.25rem; font-size: .9rem; }
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\blocked.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site bloqueado</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.svg" alt="NÃ£o Clique">
+    <h1>Este site foi bloqueado</h1>
+    <p>Respire fundo. Esse impulso passa, e vocÃª nÃ£o precisa enfrentÃ¡-lo sozinho.</p>
+    <p>Se estiver difÃ­cil, entre em contato com o seu psicÃ³logo.</p>
+  </main>
+</body>
+</html>
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\content.css ===
+/* Toda imagem fica borrada atÃ© ser classificada. */
+img:not([data-gd-ok]) {
+  filter: blur(24px) !important;
+}
+/* Imagem classificada como imprÃ³pria (vem depois para vencer a regra acima). */
+img[data-gd-block] {
+  filter: blur(48px) brightness(0.35) !important;
+  pointer-events: none !important;
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\manifest.json ===
+{
+  "manifest_version": 3,
+  "name": "NÃ£o Clique",
+  "version": "0.1.0",
+  "description": "Bloqueia sites, anÃºncios e imagens adultas como apoio ao acompanhamento psicolÃ³gico.",
+  "minimum_chrome_version": "116",
+  "permissions": ["declarativeNetRequest", "storage", "offscreen", "webNavigation", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "rules", "enabled": true, "path": "rules/rules.json" }]
+  },
+  "action": { "default_title": "NÃ£o Clique", "default_popup": "popup.html" },
+  "web_accessible_resources": [
+    { "resources": ["blocked.html", "blocked.css", "logo.svg"], "matches": ["<all_urls>"] }
+  ]
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\offscreen.html ===
+<!doctype html>
+<html><head><meta charset="utf-8"></head>
+<body><script src="offscreen.js"></script></body></html>
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\popup.css ===
+:root { --brand: #6b3fa0; --lilac: #efe8f8; --text: #24202c; --muted: #6f6b7a; --border: #e8e5ee; --ok: #2f7d55; --danger: #b3382f; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 340px; margin: 0; padding: 16px; font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: #fff; }
+.brand { background: var(--lilac); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+.brand img { display: block; width: 120px; height: auto; }
+.brand span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.status .ok { color: var(--ok); font-weight: 700; font-size: 16px; }
+p { margin: 4px 0 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.small { font-size: 12px; }
+.eyebrow { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 14px 0 4px; }
+.row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: 0; }
+.box { background: #f7f7f9; border-radius: 12px; padding: 12px; margin: 14px 0 4px; }
+.box.linked { background: #e9f6ee; }
+.box.linked strong { color: var(--ok); }
+label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 6px; }
+input[type=text] { width: 100%; font: inherit; letter-spacing: .12em; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f7f7f9; }
+label.check { display: flex; gap: 8px; font-weight: 400; color: var(--muted); }
+label.check input { margin-top: 3px; flex: none; }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 6px 0; }
+button { width: 100%; font: inherit; font-weight: 600; padding: 10px 14px; border: 0; border-radius: 999px; cursor: pointer; }
+button.primary { background: var(--brand); color: #fff; }
+button.secondary { background: var(--lilac); color: var(--brand); }
+button.danger { background: #fbeceb; color: var(--danger); }
+button:disabled { background: #ece9f1; color: #8b8697; cursor: default; }
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\public\popup.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>NÃ£o Clique</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand"><img src="logo.svg" alt="NÃ£o Clique"><span>ExtensÃ£o do navegador</span></header>
+
+  <section class="status">
+    <div class="ok">ProteÃ§Ã£o local ativa</div>
+    <p class="muted">Sites adultos, pesquisas e imagens conforme as regras habilitadas.</p>
+  </section>
+
+  <section class="counters" aria-label="Hoje">
+    <div class="eyebrow">Hoje neste navegador</div>
+    <div class="row"><span>Sites bloqueados</span><strong id="sites">0</strong></div>
+    <div class="row"><span>Pesquisas bloqueadas</span><strong id="searches">0</strong></div>
+    <div class="row"><span>Imagens ocultadas</span><strong id="images">0</strong></div>
+  </section>
+
+  <section id="unlinked" hidden>
+    <div class="box">
+      <strong>Compartilhamento desativado</strong>
+      <p class="muted">Leia e confirme o consentimento antes de vincular ao profissional.</p>
+    </div>
+    <label for="code">CÃ³digo de vÃ­nculo</label>
+    <input id="code" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX">
+    <label class="check">
+      <input id="consent" type="checkbox">
+      <span>Aceito compartilhar com meu psicÃ³logo apenas data, horÃ¡rio, tipo e domÃ­nio dos bloqueios. Nunca o endereÃ§o completo, o texto pesquisado nem imagens.</span>
+    </label>
+    <div id="pairError" class="error" role="alert"></div>
+    <button id="pair" class="primary" type="button" disabled>Aguardando consentimento</button>
+  </section>
+
+  <section id="linked" hidden>
+    <div class="box linked">
+      <strong>Compartilhamento ativo</strong>
+      <p>Acompanhado por <b id="psyName"></b></p>
+      <p class="muted" id="clinic"></p>
+      <p class="muted small" id="syncInfo"></p>
+    </div>
+    <div id="unlinkError" class="error" role="alert"></div>
+    <button id="unlink" class="secondary" type="button">Encerrar vÃ­nculo</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\scripts\generate-rules.mjs ===
+// Converte lists/*.txt em regras declarativas (public/rules/rules.json)
+// e na lista usada para registrar eventos (public/lists/adult-domains.json).
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+
+const CHUNK = 1000;
+
+async function readList(path) {
+  const txt = await readFile(path, 'utf8');
+  const out = new Set();
+  for (let line of txt.split(/\r?\n/)) {
+    line = line.replace(/#.*/, '').trim();
+    if (!line) continue;
+    const parts = line.split(/\s+/);
+    const d = (parts.length > 1 ? parts[1] : parts[0]).toLowerCase().replace(/^www\./, '');
+    if (/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) out.add(d);
+  }
+  return [...out];
+}
+const chunks = (arr) => Array.from({ length: Math.ceil(arr.length / CHUNK) }, (_, i) => arr.slice(i * CHUNK, (i + 1) * CHUNK));
+
+const adult = await readList('lists/adult.txt');
+const ads = await readList('lists/ads.txt');
+const subresources = ['sub_frame', 'image', 'media', 'script', 'stylesheet', 'font', 'xmlhttprequest', 'ping', 'other'];
+
+const rules = [];
+let id = 1;
+for (const c of chunks(adult)) {
+  // PÃ¡gina principal: redireciona para a tela de bloqueio.
+  rules.push({ id: id++, priority: 2, action: { type: 'redirect', redirect: { extensionPath: '/blocked.html' } },
+    condition: { requestDomains: c, resourceTypes: ['main_frame'] } });
+  // Recursos desses domÃ­nios: bloqueia.
+  rules.push({ id: id++, priority: 1, action: { type: 'block' },
+    condition: { requestDomains: c, resourceTypes: subresources } });
+}
+for (const c of chunks(ads)) {
+  rules.push({ id: id++, priority: 1, action: { type: 'block' },
+    condition: { requestDomains: c, domainType: 'thirdParty', resourceTypes: subresources } });
+}
+
+await mkdir('public/rules', { recursive: true });
+await mkdir('public/lists', { recursive: true });
+await writeFile('public/rules/rules.json', JSON.stringify(rules));
+await writeFile('public/lists/adult-domains.json', JSON.stringify(adult));
+// Termos de pesquisa bloqueados (a sintaxe Ã© interpretada em src/search-matcher.js).
+const terms = (await readFile('lists/search-terms.txt', 'utf8'))
+  .split(/\r?\n/)
+  .map((l) => l.replace(/#.*/, '').trim())
+  .filter(Boolean);
+await writeFile('public/lists/search-terms.json', JSON.stringify(terms));
+
+console.log(`Regras: ${rules.length} | domÃ­nios adultos: ${adult.length} | domÃ­nios de anÃºncios: ${ads.length} | termos de pesquisa: ${terms.length}`);
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\api.js ===
+import { API_BASE } from './config.js';
+
+/** Chama a API do servidor. Nunca lanÃ§a erro: devolve { ok, status, data, networkError }. */
+export async function apiFetch(path, { method = 'GET', body, token, timeoutMs = 15000 } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(API_BASE + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: controller.signal,
+    });
+    let data = null;
+    try { data = await res.json(); } catch { /* resposta sem corpo */ }
+    return { ok: res.ok, status: res.status, data };
+  } catch {
+    return { ok: false, status: 0, data: null, networkError: true };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\background.js ===
+// GuardiÃ£o â€” service worker (Manifest V3)
+import { compileRules, matchesAny } from './search-matcher.js';
+import { apiFetch } from './api.js';
+
+const BLOCK_THRESHOLD = 0.5;      // Porn + Hentai + Sexy >= 0.5 => bloqueia
+const SITE_DEDUPE_MS = 5000;      // ignora a mesma tentativa de acesso repetida
+const IMAGE_AGGREGATE_MS = 60000; // agrupa imagens bloqueadas do mesmo domÃ­nio por minuto
+const MAX_EVENTS = 5000;
+const SYNC_BATCH = 400;                    // eventos por envio ao servidor
+const KEEP_SYNCED_MS = 2 * 24 * 3600_000;  // eventos jÃ¡ enviados ficam 2 dias no navegador (para o popup)
+
+// O token do vÃ­nculo sÃ³ pode ser lido por pÃ¡ginas da prÃ³pria extensÃ£o.
+Promise.resolve(chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' })).catch(() => {});
+
+/* ---------- Lista de domÃ­nios adultos (usada sÃ³ para registrar eventos;
+   o bloqueio em si Ã© feito pelas regras declarativas) ---------- */
+let adultSet = null;
+async function loadAdultSet() {
+  if (!adultSet) {
+    const res = await fetch(chrome.runtime.getURL('lists/adult-domains.json'));
+    adultSet = new Set(await res.json());
+  }
+  return adultSet;
+}
+function isAdultHost(host, set) {
+  const parts = host.split('.');
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (set.has(parts.slice(i).join('.'))) return true;
+  }
+  return false;
+}
+
+/* ---------- Registro de eventos (fila local; sincroniza com o servidor se houver vÃ­nculo) ---------- */
+let chain = Promise.resolve();
+// Todas as escritas em 'events' passam por aqui, uma de cada vez, para nÃ£o se atropelarem.
+function enqueue(fn) {
+  const run = chain.then(fn);
+  chain = run.catch((e) => console.error('fila', e));
+  return run;
+}
+
+function logEvent(type, domain) {
+  enqueue(async () => {
+    const { events = [] } = await chrome.storage.local.get('events');
+    const now = Date.now();
+    const last = events[events.length - 1];
+    if (
+      type === 'image_blocked' &&
+      last && !last.synced && last.type === type && last.domain === domain &&
+      now - last.t < IMAGE_AGGREGATE_MS
+    ) {
+      last.count += 1; // sÃ³ agrega enquanto o evento ainda nÃ£o foi enviado
+    } else {
+      events.push({ t: now, type, domain, count: 1, synced: false });
+    }
+    await chrome.storage.local.set({ events: events.slice(-MAX_EVENTS) });
+  }).then(scheduleSync);
+}
+
+async function markAllSynced() {
+  const { events = [] } = await chrome.storage.local.get('events');
+  events.forEach((e) => (e.synced = true));
+  await chrome.storage.local.set({ events });
+}
+
+/* ---------- VÃ­nculo com o psicÃ³logo e sincronizaÃ§Ã£o ---------- */
+async function setSyncStatus(patch) {
+  const { sync = {} } = await chrome.storage.local.get('sync');
+  await chrome.storage.local.set({ sync: { ...sync, ...patch } });
+}
+
+// Apaga o vÃ­nculo. Tudo o que jÃ¡ foi registrado fica marcado como "enviado", entÃ£o nada
+// de antes do vÃ­nculo (ou depois de encerrÃ¡-lo) chega ao psicÃ³logo.
+function clearLink() {
+  return enqueue(async () => {
+    await markAllSynced();
+    await chrome.storage.local.remove(['link', 'sync']);
+  });
+}
+
+async function handleApiFailure(res) {
+  if ((res.status === 403 && res.data?.code === 'vinculo_encerrado') || res.status === 401) {
+    await clearLink();
+    return;
+  }
+  await setSyncStatus({ lastError: res.networkError ? 'Sem conexÃ£o com o servidor.' : `Erro ${res.status} no servidor.` });
+}
+
+async function scheduleSync() {
+  const { link } = await chrome.storage.local.get('link');
+  if (!link) return;
+  if (!(await chrome.alarms.get('sync-soon'))) chrome.alarms.create('sync-soon', { delayInMinutes: 1 });
+}
+
+async function markSynced(batch) {
+  const sent = new Map(batch.map((e) => [`${e.t}|${e.type}|${e.domain}`, e.count]));
+  const { events = [] } = await chrome.storage.local.get('events');
+  for (const e of events) {
+    const key = `${e.t}|${e.type}|${e.domain}`;
+    // Se a contagem cresceu durante o envio, continua pendente e vai de novo (o servidor guarda o maior valor).
+    if (sent.has(key) && e.count === sent.get(key)) e.synced = true;
+  }
+  await chrome.storage.local.set({ events });
+}
+
+async function prune() {
+  const { events = [] } = await chrome.storage.local.get('events');
+  const cutoff = Date.now() - KEEP_SYNCED_MS;
+  const kept = events.filter((e) => !(e.synced && e.t < cutoff));
+  if (kept.length !== events.length) await chrome.storage.local.set({ events: kept });
+}
+
+let syncing = false;
+async function syncEvents() {
+  if (syncing) return;
+  syncing = true;
+  try {
+    const { link } = await chrome.storage.local.get('link');
+    if (!link) return;
+    const { events = [] } = await chrome.storage.local.get('events');
+    const pending = events.filter((e) => !e.synced);
+    for (let i = 0; i < pending.length; i += SYNC_BATCH) {
+      const batch = pending.slice(i, i + SYNC_BATCH);
+      const res = await apiFetch('/api/events', {
+        method: 'POST',
+        token: link.deviceToken,
+        body: { events: batch.map(({ t, type, domain, count }) => ({ t, type, domain, count })) },
+      });
+      if (!res.ok) return handleApiFailure(res);
+      await enqueue(() => markSynced(batch));
+      await setSyncStatus({ lastOkAt: Date.now(), lastError: null });
+    }
+    await enqueue(prune);
+  } finally {
+    syncing = false;
+  }
+}
+
+async function heartbeat() {
+  const { link } = await chrome.storage.local.get('link');
+  if (!link) return;
+  const res = await apiFetch('/api/heartbeat', { method: 'POST', token: link.deviceToken });
+  if (res.ok) await setSyncStatus({ lastOkAt: Date.now(), lastError: null });
+  else await handleApiFailure(res);
+}
+
+async function handlePair(msg) {
+  const code = String(msg.code ?? '').trim();
+  if (!code) return { ok: false, error: 'Digite o cÃ³digo.' };
+  if (msg.consent !== true) return { ok: false, error: 'Ã‰ preciso aceitar o compartilhamento para vincular.' };
+  const res = await apiFetch('/api/pair', { method: 'POST', body: { code, consent: true, deviceName: 'Chrome' } });
+  if (res.networkError) return { ok: false, error: 'NÃ£o foi possÃ­vel conectar ao servidor. Verifique a internet.' };
+  if (!res.ok) return { ok: false, error: res.data?.error ?? 'NÃ£o foi possÃ­vel vincular.' };
+  const link = {
+    deviceToken: res.data.deviceToken,
+    patientName: res.data.patient.displayName,
+    psychologistName: res.data.psychologist.name,
+    clinic: res.data.psychologist.clinic ?? null,
+    linkedAt: Date.now(),
+  };
+  await enqueue(async () => {
+    await markAllSynced(); // o histÃ³rico anterior ao vÃ­nculo nÃ£o Ã© compartilhado
+    await chrome.storage.local.set({ link });
+  });
+  await setSyncStatus({ lastOkAt: Date.now(), lastError: null });
+  return { ok: true };
+}
+
+async function handleUnlink() {
+  const { link } = await chrome.storage.local.get('link');
+  if (!link) return { ok: true };
+  const res = await apiFetch('/api/unlink', { method: 'POST', token: link.deviceToken });
+  if (res.networkError) return { ok: false, error: 'Sem conexÃ£o com o servidor. Tente de novo.' };
+  if (!res.ok && res.status >= 500) return { ok: false, error: 'Erro no servidor. Tente de novo.' };
+  await clearLink(); // 401/403 = o servidor jÃ¡ tinha encerrado; limpamos do nosso lado tambÃ©m
+  return { ok: true };
+}
+
+async function ensureAlarms() {
+  for (const [name, periodInMinutes] of [['sync', 5], ['heartbeat', 30]]) {
+    if (!(await chrome.alarms.get(name))) chrome.alarms.create(name, { periodInMinutes });
+  }
+}
+ensureAlarms();
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === 'sync' || alarm.name === 'sync-soon') syncEvents();
+  else if (alarm.name === 'heartbeat') heartbeat();
+});
+chrome.runtime.onStartup.addListener(() => { syncEvents(); });
+
+/* ---------- Tentativas de acessar sites bloqueados ---------- */
+const lastSite = new Map();
+chrome.webNavigation.onBeforeNavigate.addListener(async (d) => {
+  if (d.frameId !== 0) return;
+  let host;
+  try { host = new URL(d.url).hostname; } catch { return; }
+  const set = await loadAdultSet();
+  if (!isAdultHost(host, set)) return;
+  const now = Date.now();
+  if (now - (lastSite.get(host) || 0) < SITE_DEDUPE_MS) return;
+  lastSite.set(host, now);
+  logEvent('site_blocked', host.replace(/^www\./, ''));
+});
+
+/* ---------- Pesquisas bloqueadas (Google, Bing, YouTube etc.) ---------- */
+const SEARCH_DEDUPE_MS = 3000;
+const SEARCH_PARAMS = ['q', 'query', 'search_query', 'search', 'text', 'keyword', 'keywords'];
+
+let searchRules = null;
+async function loadSearchRules() {
+  if (!searchRules) {
+    const res = await fetch(chrome.runtime.getURL('lists/search-terms.json'));
+    searchRules = compileRules(await res.json());
+  }
+  return searchRules;
+}
+
+const lastSearch = new Map();
+async function checkSearch(details) {
+  if (details.frameId !== 0) return;
+  let url;
+  try { url = new URL(details.url); } catch { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  const params = url.hostname.endsWith('yahoo.com') ? [...SEARCH_PARAMS, 'p'] : SEARCH_PARAMS;
+  const queries = params.map((p) => url.searchParams.get(p)).filter(Boolean);
+  if (!queries.length) return;
+
+  const rules = await loadSearchRules();
+  if (!queries.some((q) => matchesAny(rules, q))) return;
+
+  const host = url.hostname.replace(/^www\./, '');
+  const now = Date.now();
+  if (now - (lastSearch.get(host) || 0) > SEARCH_DEDUPE_MS) {
+    lastSearch.set(host, now);
+    // Guardamos sÃ³ o buscador, nunca o texto pesquisado.
+    logEvent('search_blocked', host);
+  }
+  chrome.tabs.update(details.tabId, { url: chrome.runtime.getURL('blocked-search.html') });
+}
+chrome.webNavigation.onBeforeNavigate.addListener(checkSearch);
+chrome.webNavigation.onHistoryStateUpdated.addListener(checkSearch); // buscas que nÃ£o recarregam a pÃ¡gina
+
+/* ---------- Documento offscreen (onde o modelo do nsfwjs roda) ---------- */
+let creating = null;
+async function ensureOffscreen() {
+  const ctx = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
+  if (ctx.length) return;
+  if (!creating) {
+    creating = chrome.offscreen
+      .createDocument({
+        url: 'offscreen.html',
+        reasons: ['DOM_PARSER'],
+        justification: 'Executar o modelo de classificaÃ§Ã£o de imagens (TensorFlow.js) com canvas/WebGL.',
+      })
+      .finally(() => { creating = null; });
+  }
+  await creating;
+}
+
+async function handleClassify(msg, sender) {
+  try {
+    await ensureOffscreen();
+    const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'classify', src: msg.src });
+    if (!r?.ok) return { ok: false };
+    const s = r.scores;
+    const score = (s.Porn || 0) + (s.Hentai || 0) + (s.Sexy || 0);
+    const blocked = score >= BLOCK_THRESHOLD;
+    if (blocked) {
+      let host = '';
+      try { host = new URL(sender.tab?.url || '').hostname.replace(/^www\./, ''); } catch {}
+      logEvent('image_blocked', host || 'desconhecido');
+    }
+    return { ok: true, blocked, score };
+  } catch (e) {
+    console.error('classify', e);
+    return { ok: false };
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === 'classify' && !msg.target) {
+    handleClassify(msg, sender).then(sendResponse);
+    return true;
+  }
+  // Vincular e encerrar sÃ³ sÃ£o aceitos vindos do popup da prÃ³pria extensÃ£o.
+  const fromPopup = typeof sender.url === 'string' && sender.url.startsWith(chrome.runtime.getURL('popup.html'));
+  if (fromPopup && msg?.type === 'pair') {
+    handlePair(msg).then(sendResponse);
+    return true;
+  }
+  if (fromPopup && msg?.type === 'unlink') {
+    handleUnlink().then(sendResponse);
+    return true;
+  }
+  return false;
+});
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\config.js ===
+// EndereÃ§o do servidor.
+// Para testar no seu computador: http://127.0.0.1:3000
+// Em produÃ§Ã£o, troque pelo endereÃ§o com HTTPS (ex.: https://api.suaclinica.com.br).
+export const API_BASE = 'http://127.0.0.1:3000';
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\content.js ===
+// GuardiÃ£o â€” content script
+// O CSS (content.css) jÃ¡ deixa toda <img> borrada; aqui liberamos sÃ³ as seguras.
+const MIN_SIZE = 80; // ignora Ã­cones e imagens pequenas
+
+const seen = new WeakMap(); // img -> src jÃ¡ tratado
+
+function markOk(img) {
+  img.removeAttribute('data-gd-block');
+  img.setAttribute('data-gd-ok', '');
+}
+function markBlocked(img) {
+  img.removeAttribute('data-gd-ok');
+  img.setAttribute('data-gd-block', '');
+}
+
+async function classify(src) {
+  try {
+    return await chrome.runtime.sendMessage({ type: 'classify', src });
+  } catch {
+    return { ok: false }; // contexto da extensÃ£o invalidado (ex.: extensÃ£o recarregada)
+  }
+}
+
+function handleImg(img) {
+  const src = img.currentSrc || img.src;
+  if (!src) return;
+  if (seen.get(img) === src) return;
+  seen.set(img, src);
+  img.removeAttribute('data-gd-ok');
+  img.removeAttribute('data-gd-block');
+
+  // blob:, file: etc. nÃ£o sÃ£o acessÃ­veis pelo documento offscreen (v1: libera).
+  if (!/^(https?:|data:)/i.test(src)) return markOk(img);
+
+  const run = async () => {
+    if (seen.get(img) !== src) return; // a imagem mudou enquanto carregava
+    if (img.naturalWidth < MIN_SIZE || img.naturalHeight < MIN_SIZE) return markOk(img);
+    const res = await classify(src);
+    if (seen.get(img) !== src) return;
+    if (!res?.ok) return markOk(img);       // falha ao classificar: libera (decisÃ£o de produto, ver README)
+    res.blocked ? markBlocked(img) : markOk(img);
+  };
+
+  if (img.complete && img.naturalWidth > 0) run();
+  else img.addEventListener('load', run, { once: true });
+}
+
+function scan(root) {
+  if (root.nodeType !== 1) return;
+  if (root.tagName === 'IMG') handleImg(root);
+  root.querySelectorAll?.('img').forEach(handleImg);
+}
+
+new MutationObserver((mutations) => {
+  for (const m of mutations) {
+    if (m.type === 'attributes') handleImg(m.target);
+    else m.addedNodes.forEach(scan);
+  }
+}).observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ['src', 'srcset'],
+});
+
+document.addEventListener('DOMContentLoaded', () => scan(document.documentElement));
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\offscreen.js ===
+// Roda o nsfwjs (TensorFlow.js) num documento offscreen, com acesso a canvas/WebGL.
+import * as tf from '@tensorflow/tfjs';
+import { load } from 'nsfwjs';
+
+let modelPromise = null;
+function getModel() {
+  if (!modelPromise) {
+    modelPromise = (async () => {
+      try { await tf.setBackend('webgl'); } catch { /* cai no backend padrÃ£o */ }
+      await tf.ready();
+      return load('MobileNetV2');
+    })();
+  }
+  return modelPromise;
+}
+
+const cache = new Map(); // src -> scores
+const CACHE_MAX = 500;
+
+async function classify(src) {
+  if (cache.has(src)) return cache.get(src);
+
+  // Contexto da extensÃ£o + host_permissions: o fetch nÃ£o sofre bloqueio de CORS.
+  const res = await fetch(src, { credentials: 'omit' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const bitmap = await createImageBitmap(await res.blob());
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 224;
+  canvas.height = 224;
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, 224, 224);
+  bitmap.close();
+
+  const model = await getModel();
+  const predictions = await model.classify(canvas, 5);
+  const scores = {};
+  for (const p of predictions) scores[p.className] = p.probability;
+
+  if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value);
+  cache.set(src, scores);
+  return scores;
+}
+
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg?.target !== 'offscreen' || msg.type !== 'classify') return false;
+  classify(msg.src)
+    .then((scores) => sendResponse({ ok: true, scores }))
+    .catch((e) => sendResponse({ ok: false, error: String(e) }));
+  return true;
+});
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\popup.js ===
+const $ = (id) => document.getElementById(id);
+const startOfDay = new Date();
+startOfDay.setHours(0, 0, 0, 0);
+
+const fmt = (ts) =>
+  new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+async function render() {
+  const { events = [], link, sync } = await chrome.storage.local.get(['events', 'link', 'sync']);
+
+  const today = events.filter((e) => e.t >= startOfDay.getTime());
+  const sum = (type) => today.filter((e) => e.type === type).reduce((n, e) => n + (e.count || 1), 0);
+  $('sites').textContent = sum('site_blocked');
+  $('images').textContent = sum('image_blocked');
+  $('searches').textContent = sum('search_blocked');
+
+  updatePairButton();
+  $('unlinked').hidden = !!link;
+  $('linked').hidden = !link;
+  if (link) {
+    $('psyName').textContent = link.psychologistName;
+    $('clinic').textContent = link.clinic ?? '';
+    $('syncInfo').textContent = sync?.lastError
+      ? `Problema ao sincronizar: ${sync.lastError}`
+      : sync?.lastOkAt
+        ? `Ãšltima sincronizaÃ§Ã£o: ${fmt(sync.lastOkAt)}`
+        : 'Aguardando a primeira sincronizaÃ§Ã£o.';
+  }
+}
+
+// O botÃ£o sÃ³ libera depois que o paciente aceita o compartilhamento.
+function updatePairButton() {
+  const ready = $('consent').checked;
+  $('pair').disabled = !ready;
+  $('pair').textContent = ready ? 'Vincular' : 'Aguardando consentimento';
+}
+$('consent').addEventListener('change', updatePairButton);
+
+$('code').addEventListener('input', () => {
+  $('code').value = $('code').value.toUpperCase();
+});
+
+$('pair').addEventListener('click', async () => {
+  $('pairError').textContent = '';
+  const code = $('code').value.trim();
+  if (!code) { $('pairError').textContent = 'Digite o cÃ³digo.'; return; }
+  if (!$('consent').checked) { $('pairError').textContent = 'Marque a caixa para aceitar o compartilhamento.'; return; }
+  $('pair').disabled = true;
+  $('pair').textContent = 'Vinculando...';
+  const res = await chrome.runtime.sendMessage({ type: 'pair', code, consent: true });
+  updatePairButton();
+  if (!res?.ok) { $('pairError').textContent = res?.error ?? 'NÃ£o foi possÃ­vel vincular.'; return; }
+  $('code').value = '';
+  $('consent').checked = false;
+  await render();
+});
+
+// Encerrar exige um segundo clique, para nÃ£o acontecer sem querer.
+let confirmTimer = null;
+$('unlink').addEventListener('click', async () => {
+  $('unlinkError').textContent = '';
+  if (!confirmTimer) {
+    $('unlink').textContent = 'Clique de novo para confirmar';
+    $('unlink').className = 'danger';
+    confirmTimer = setTimeout(resetUnlinkButton, 5000);
+    return;
+  }
+  resetUnlinkButton();
+  $('unlink').disabled = true;
+  const res = await chrome.runtime.sendMessage({ type: 'unlink' });
+  $('unlink').disabled = false;
+  if (!res?.ok) { $('unlinkError').textContent = res?.error ?? 'NÃ£o foi possÃ­vel encerrar.'; return; }
+  await render();
+});
+function resetUnlinkButton() {
+  clearTimeout(confirmTimer);
+  confirmTimer = null;
+  $('unlink').textContent = 'Encerrar vÃ­nculo';
+  $('unlink').className = 'secondary';
+}
+
+chrome.storage.onChanged.addListener(() => { render(); });
+render();
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\src\search-matcher.js ===
+// Regras de pesquisa bloqueada.
+// Sintaxe de cada linha de lists/search-terms.txt:
+//   palavra        -> a palavra exata
+//   palavra*       -> qualquer terminaÃ§Ã£o (porn* pega porno, pornÃ´, pornografia)
+//   duas palavras  -> a frase, nessa ordem
+//   a|b            -> A ou B
+//   x+y            -> a pesquisa precisa ter X e Y (qualquer ordem)
+// Acentos e maiÃºsculas sÃ£o ignorados.
+
+export function normalize(s) {
+  return (
+    ' ' +
+    String(s)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim() +
+    ' '
+  );
+}
+
+function compileAlt(alt) {
+  const words = alt.trim().split(/\s+/).map((w) => {
+    const star = w.endsWith('*');
+    const base = normalize(w.replace(/\*/g, '')).trim();
+    return base + (star ? '[a-z0-9]*' : '');
+  });
+  return new RegExp(' ' + words.join(' ') + ' ');
+}
+
+export function compileRules(lines) {
+  const rules = [];
+  for (let line of lines) {
+    line = line.replace(/#.*/, '').trim();
+    if (!line) continue;
+    rules.push(line.split('+').map((part) => part.split('|').map(compileAlt)));
+  }
+  return rules;
+}
+
+export function matchesAny(rules, rawQuery) {
+  const q = normalize(rawQuery);
+  return rules.some((parts) => parts.every((alts) => alts.some((r) => r.test(q))));
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\build.mjs ===
+import { build } from 'esbuild';
+import { cp, mkdir, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+
+await rm('dist', { recursive: true, force: true });
+await mkdir('dist', { recursive: true });
+await cp('public', 'dist', { recursive: true });
+
+await build({
+  entryPoints: {
+    background: 'src/background.js',
+    content: 'src/content.js',
+    offscreen: 'src/offscreen.js',
+    popup: 'src/popup.js',
+  },
+  bundle: true,
+  outdir: 'dist',
+  format: 'iife',
+  platform: 'browser',
+  target: 'chrome116',
+  minify: true,
+  define: { 'process.env.NODE_ENV': '"production"' },
+  logLevel: 'info',
+});
+
+// Modelo do nsfwjs empacotado na extensÃ£o (a extensÃ£o nÃ£o pode carregar cÃ³digo remoto).
+const target = 'dist/models/mobilenet_v2';
+if (!existsSync(`${target}/model.json`)) {
+  const candidates = [
+    'node_modules/nsfwjs/dist/models/mobilenet_v2',
+    'node_modules/nsfwjs/models/mobilenet_v2',
+  ];
+  const found = candidates.find((p) => existsSync(`${p}/model.json`));
+  if (found) {
+    await cp(found, target, { recursive: true });
+    console.log(`Modelo copiado de ${found}`);
+  } else {
+    console.warn(
+      '\nâš ï¸  Modelo nÃ£o encontrado. Baixe a pasta models/mobilenet_v2 do repositÃ³rio do nsfwjs\n' +
+        '   e coloque em public/models/mobilenet_v2/ (com model.json e os arquivos .bin), depois rode o build de novo.\n'
+    );
+  }
+}
+console.log('Build concluÃ­do em ./dist');
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\package.json ===
+{
+  "name": "guardiao-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rules": "node scripts/generate-rules.mjs",
+    "build": "node scripts/generate-rules.mjs && node build.mjs"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "nsfwjs": "^4.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\nao_clique\nao_clique\README.md ===
+# GuardiÃ£o â€” extensÃ£o (v0.1)
+
+## Rodar
+```bash
+npm install
+npm run build        # gera ./dist
+```
+Depois: `chrome://extensions` â†’ ativar "Modo do desenvolvedor" â†’ "Carregar sem compactaÃ§Ã£o" â†’ escolher a pasta `dist/`.
+
+## Modelo do nsfwjs
+O build tenta copiar `mobilenet_v2` de `node_modules/nsfwjs`. Se avisar que nÃ£o achou,
+baixe a pasta `models/mobilenet_v2` do repositÃ³rio do nsfwjs e coloque em
+`public/models/mobilenet_v2/` (com `model.json` e os `.bin`). Rode o build de novo.
+
+## Como funciona
+- `public/rules/rules.json` (gerado de `lists/*.txt`): bloqueia sites adultos (redireciona para `blocked.html`) e anÃºncios.
+- `content.css`: borra todas as `<img>` atÃ© serem classificadas.
+- `content.js`: observa imagens e pede a classificaÃ§Ã£o ao service worker.
+- `background.js`: orquestra, aplica o limiar (Porn + Hentai + Sexy â‰¥ 0.5) e registra eventos em `chrome.storage.local` (`synced: false`, prontos para o backend).
+- `offscreen.js`: roda o nsfwjs (TensorFlow.js/WebGL) fora do service worker.
+
+## Ajustes importantes
+- Limiar: `BLOCK_THRESHOLD` em `src/background.js`.
+- Falha ao classificar: hoje a imagem Ã© liberada (`content.js`). Para ser mais restritivo, troque por `markBlocked`.
+- Privacidade: sÃ³ guardamos data/hora, tipo e domÃ­nio. Nunca a URL completa nem a imagem.
+
+## LimitaÃ§Ãµes da v1
+SÃ³ `<img>`: ainda nÃ£o cobre `background-image` em CSS, `<video>`, `<canvas>` e SVG; GIF animado Ã© avaliado sÃ³ no primeiro quadro.
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\dashboard\app.js ===
+import { barChart, lineChart } from './charts.js';
+
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo';
+const view = document.getElementById('view');
+let renderId = 0;
+
+/* ---------- utilidades ---------- */
+// Cria elementos sem usar innerHTML: todo texto entra como texto, nunca como HTML.
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+const dateTimeFmt = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, dateStyle: 'short', timeStyle: 'short' });
+const todayKey = () => dayFmt.format(new Date());
+const addDays = (day, n) => {
+  const d = new Date(day + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+const fmtDay = (day) => day.split('-').reverse().join('/');
+const fmtShort = (day) => `${day.slice(8)}/${day.slice(5, 7)}`;
+const fmtDateTime = (ts) => dateTimeFmt.format(ts);
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function relTime(ts) {
+  if (!ts) return 'nunca';
+  const min = Math.round((Date.now() - ts) / 60000);
+  if (min < 1) return 'agora';
+  if (min < 60) return `hÃ¡ ${min} min`;
+  const hours = Math.round(min / 60);
+  if (hours < 24) return `hÃ¡ ${hours} h`;
+  return `hÃ¡ ${plural(Math.round(hours / 24), 'dia', 'dias')}`;
+}
+
+/* ---------- sessÃ£o e API ---------- */
+let session = null;
+try { session = JSON.parse(sessionStorage.getItem('session') || 'null'); } catch { /* ignora */ }
+function setSession(s) {
+  session = s;
+  if (s) sessionStorage.setItem('session', JSON.stringify(s));
+  else sessionStorage.removeItem('session');
+}
+
+class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(session ? { Authorization: `Bearer ${session.token}` } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, 'NÃ£o foi possÃ­vel conectar ao servidor.');
+  }
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { /* sem corpo */ }
+  if (res.status === 401 && session && !path.startsWith('/api/auth/')) {
+    setSession(null);
+    location.hash = '#/login';
+    throw new ApiError(401, 'Sua sessÃ£o expirou. Entre novamente.');
+  }
+  if (!res.ok) throw new ApiError(res.status, data?.error ?? 'Erro inesperado.');
+  return data;
+}
+
+/* ---------- janelas (modal) ---------- */
+function openModal(onClose) {
+  const dlg = h('dialog');
+  dlg.set = (...nodes) =>
+    dlg.replaceChildren(...nodes, h('div', { class: 'actions' }, h('button', { type: 'button', onclick: () => dlg.close() }, 'Fechar')));
+  dlg.addEventListener('close', () => {
+    dlg.remove();
+    onClose?.();
+  });
+  document.body.append(dlg);
+  dlg.showModal();
+  return dlg;
+}
+
+function codePanel({ patient, pairCode, pairCodeExpiresAt }) {
+  const copy = h('button', {
+    type: 'button',
+    onclick: async () => {
+      try {
+        await navigator.clipboard.writeText(pairCode);
+        copy.textContent = 'Copiado!';
+      } catch {
+        copy.textContent = 'Selecione o cÃ³digo e copie';
+      }
+    },
+  }, 'Copiar cÃ³digo');
+  return h('div', {},
+    h('h2', {}, `CÃ³digo de vÃ­nculo de ${patient.displayName}`),
+    h('div', { class: 'code' }, pairCode),
+    h('div', { class: 'actions' }, copy),
+    h('p', { class: 'small muted' }, `Vale atÃ© ${fmtDateTime(pairCodeExpiresAt)} e sÃ³ funciona uma vez.`),
+    h('ol', { class: 'steps' },
+      h('li', {}, 'No Chrome do paciente, instale a extensÃ£o NÃ£o Clique.'),
+      h('li', {}, 'Clique no Ã­cone da extensÃ£o.'),
+      h('li', {}, 'Digite o cÃ³digo, aceite o compartilhamento e clique em â€œVincularâ€.')),
+    h('p', { class: 'small muted' }, 'Este cÃ³digo aparece sÃ³ agora. Se perder, gere outro na pÃ¡gina do paciente.'));
+}
+
+function openNewPatientModal(onClose) {
+  const dlg = openModal(onClose);
+  const err = h('div', { class: 'error', role: 'alert' });
+  const name = h('input', { type: 'text', required: true, maxlength: 80, placeholder: 'Nome ou apelido' });
+  const submit = h('button', { class: 'primary', type: 'submit' }, 'Criar e gerar cÃ³digo');
+  const form = h('form', {
+    onsubmit: async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      submit.disabled = true;
+      try {
+        dlg.set(codePanel(await api('POST', '/api/patients', { displayName: name.value })));
+      } catch (ex) {
+        err.textContent = ex.message;
+        submit.disabled = false;
+      }
+    },
+  },
+  h('h2', {}, 'Novo paciente'),
+  h('label', {}, 'Nome do paciente'),
+  name,
+  h('div', { class: 'hint' }, 'Pode ser um apelido ou as iniciais. Esse nome sÃ³ aparece para vocÃª.'),
+  err,
+  h('div', { class: 'actions' }, submit));
+  dlg.set(form);
+  name.focus();
+}
+
+/* ---------- login e cadastro ---------- */
+function renderAuth() {
+  renderId++;
+  let mode = 'login';
+  const card = h('div', { class: 'card auth' });
+
+  const draw = () => {
+    const err = h('div', { class: 'error', role: 'alert' });
+    const name = h('input', { type: 'text', required: true, maxlength: 100, autocomplete: 'name' });
+    const clinic = h('input', { type: 'text', maxlength: 150, autocomplete: 'organization' });
+    const email = h('input', { type: 'email', required: true, autocomplete: 'username' });
+    const password = h('input', {
+      type: 'password', required: true,
+      autocomplete: mode === 'login' ? 'current-password' : 'new-password',
+      minlength: mode === 'register' ? 10 : null,
+    });
+    const submit = h('button', { class: 'primary', type: 'submit' }, mode === 'login' ? 'Entrar' : 'Criar conta');
+    const form = h('form', {
+      onsubmit: async (e) => {
+        e.preventDefault();
+        err.textContent = '';
+        submit.disabled = true;
+        try {
+          const data = mode === 'login'
+            ? await api('POST', '/api/auth/login', { email: email.value, password: password.value })
+            : await api('POST', '/api/auth/register', { name: name.value, clinic: clinic.value || undefined, email: email.value, password: password.value });
+          setSession({ token: data.token, psychologist: data.psychologist });
+          location.hash = '#/patients';
+          route();
+        } catch (ex) {
+          err.textContent = ex.message;
+          submit.disabled = false;
+        }
+      },
+    },
+    mode === 'register' && [h('label', {}, 'Nome'), name, h('label', {}, 'ClÃ­nica (opcional)'), clinic],
+    h('label', {}, 'E-mail'), email,
+    h('label', {}, 'Senha'), password,
+    mode === 'register' && h('div', { class: 'hint' }, 'MÃ­nimo de 10 caracteres.'),
+    err, submit);
+
+    const tab = (m, label) => h('button', { type: 'button', class: mode === m ? 'active' : null, onclick: () => { mode = m; draw(); } }, label);
+    card.replaceChildren(
+      h('img', { src: 'assets/logo.svg', alt: 'NÃ£o Clique', class: 'auth-logo' }),
+      h('p', { class: 'muted' }, 'Painel do psicÃ³logo'),
+      h('div', { class: 'tabs' }, tab('login', 'Entrar'), tab('register', 'Criar conta')),
+      form);
+  };
+  draw();
+  view.replaceChildren(card);
+}
+
+/* ---------- formataÃ§Ã£o especÃ­fica das telas ---------- */
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'SÃ¡b'];
+const DAY_MS = 86400000;
+const timeFmt = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const fmtDM = (day) => `${day.slice(8)} ${MONTHS[Number(day.slice(5, 7)) - 1]}`;
+const fmtDMY = (day) => `${fmtDM(day)} ${day.slice(0, 4)}`;
+const fmtDMHM = (ts) => `${fmtDM(dayFmt.format(ts))} Â· ${timeFmt.format(ts)}`;
+const fmtRange = (from, to) =>
+  from.slice(0, 7) === to.slice(0, 7) ? `${from.slice(8)}â€“${fmtDMY(to)}` : `${fmtDM(from)} â€“ ${fmtDMY(to)}`;
+const weekday = (day) => WEEKDAYS[new Date(day + 'T12:00:00Z').getUTCDay()];
+const tzLabel = () => (TZ === 'America/Sao_Paulo' ? 'BrasÃ­lia (UTCâˆ’3)' : TZ);
+const patientCode = (p) => `NC-${String(p.id).padStart(3, '0')}`; // provisÃ³rio atÃ© o servidor guardar o cÃ³digo (passo 4)
+const sinceOf = (p) => fmtDM(dayFmt.format(p.consentAt ?? p.createdAt));
+
+/* ---------- lista de pacientes ---------- */
+// ExtensÃ£o "sincronizada" = sinal nas Ãºltimas 24 h; passou disso = "irregular" (mostra os dias).
+function extensionState(p) {
+  if (p.status === 'invited') return { text: 'Aguardando vÃ­nculo', cls: 't-warn', regular: null };
+  if (p.status === 'revoked') return { text: 'VÃ­nculo encerrado', cls: 't-muted', regular: null };
+  const idle = p.lastSeenAt ? Date.now() - p.lastSeenAt : Infinity;
+  if (idle <= DAY_MS) return { text: 'Sincronizada', cls: 't-ok', regular: true };
+  const days = Number.isFinite(idle) ? Math.max(1, Math.floor(idle / DAY_MS)) : null;
+  return { text: days ? `Irregular Â· ${days} ${days === 1 ? 'dia' : 'dias'}` : 'Irregular Â· sem sinal', cls: 't-warn', regular: false };
+}
+const consentState = (p) =>
+  p.status === 'active' ? { text: 'Registrado', cls: 't-ok' }
+    : p.status === 'revoked' ? { text: 'Encerrado', cls: 't-muted' }
+      : { text: 'Pendente', cls: 't-warn' };
+const blocks7 = (p) => p.last7days.site_blocked + p.last7days.search_blocked + p.last7days.image_blocked;
+
+const kpi = (label, value, hint) =>
+  h('div', { class: 'stat' }, h('div', { class: 'label' }, label), h('div', { class: 'value' }, value), hint && h('div', { class: 'small muted' }, hint));
+
+async function renderPatients() {
+  const my = ++renderId;
+  view.replaceChildren(h('p', { class: 'muted' }, 'Carregando...'));
+  const { patients } = await api('GET', '/api/patients');
+  if (my !== renderId) return;
+
+  const to = todayKey();
+  const active = patients.filter((p) => p.status === 'active');
+  const regular = active.filter((p) => extensionState(p).regular === true).length;
+  const irregular = active.length - regular;
+  const totalBlocks = patients.reduce((n, p) => n + blocks7(p), 0);
+  const withRecords = patients.filter((p) => blocks7(p) > 0).length;
+  const pending = patients.filter((p) => p.status === 'invited').length;
+
+  const newBtn = h('button', { class: 'primary', type: 'button', onclick: () => openNewPatientModal(() => renderPatients()) }, '+ Cadastrar paciente');
+
+  const tbody = h('tbody');
+  const search = h('input', { type: 'search', placeholder: 'Buscar por cÃ³digo ou identificaÃ§Ã£o', 'aria-label': 'Buscar paciente', class: 'search' });
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    const list = patients.filter((p) => !q || p.displayName.toLowerCase().includes(q) || patientCode(p).toLowerCase().includes(q));
+    if (!list.length) {
+      tbody.replaceChildren(h('tr', {}, h('td', { colspan: 6, class: 'empty' }, patients.length ? 'Nenhum paciente encontrado.' : 'VocÃª ainda nÃ£o tem pacientes. Clique em â€œ+ Cadastrar pacienteâ€.')));
+      return;
+    }
+    tbody.replaceChildren(...list.map((p) => {
+      const c = consentState(p);
+      const e = extensionState(p);
+      return h('tr', {},
+        h('td', {}, h('div', { class: 'strong' }, p.displayName), h('div', { class: 'small muted' }, `${patientCode(p)} Â· Desde ${sinceOf(p)}`)),
+        h('td', { class: c.cls }, c.text),
+        h('td', { class: e.cls }, e.text),
+        h('td', {}, p.status === 'invited' ? 'â€”' : blocks7(p)),
+        h('td', {}, p.lastEventAt ? fmtDMHM(p.lastEventAt) : 'Sem registros'),
+        h('td', { class: 'act' }, p.status === 'invited'
+          ? h('a', { class: 'arrow', href: `#/patients/${p.id}` }, 'Ver vÃ­nculo â†’')
+          : h('a', { class: 'btn', href: `#/patients/${p.id}` }, 'Ver paciente')));
+    }));
+  };
+  search.addEventListener('input', draw);
+  draw();
+
+  view.replaceChildren(
+    h('div', { class: 'page-head' },
+      h('div', {}, h('h1', {}, 'Seus pacientes'), h('p', {}, 'Acompanhe registros da extensÃ£o com contexto, consentimento e privacidade.')),
+      newBtn),
+    h('div', { class: 'overview-line' },
+      h('span', { class: 'eyebrow' }, 'VisÃ£o geral do acompanhamento'),
+      h('span', { class: 'small muted' }, `${fmtRange(addDays(to, -6), to)} Â· HorÃ¡rio de ${tzLabel()}`)),
+    h('div', { class: 'stats' },
+      kpi('Pacientes cadastrados', patients.length, 'IdentificaÃ§Ã£o por cÃ³digo'),
+      kpi('ExtensÃµes vinculadas', active.length, `${regular} ${regular === 1 ? 'regular' : 'regulares'} Â· ${irregular} ${irregular === 1 ? 'irregular' : 'irregulares'}`),
+      kpi('Tentativas bloqueadas', totalBlocks, `${withRecords} ${withRecords === 1 ? 'paciente' : 'pacientes'} com registros`),
+      kpi('VÃ­nculo pendente', pending, pending ? 'Convite ainda nÃ£o concluÃ­do' : 'Nenhum convite em aberto')),
+    h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('h2', {}, 'Pacientes em acompanhamento'), search),
+      h('div', { class: 'table-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['Paciente', 'Consentimento', 'ExtensÃ£o', 'Bloqueios', 'Ãšltimo registro', ''].map((t) => h('th', {}, t)))),
+        tbody))));
+}
+
+/* ---------- acompanhamento individual ---------- */
+const presetPeriod = (days) => {
+  const to = todayKey();
+  return { preset: days, from: addDays(to, -(days - 1)), to };
+};
+let period = presetPeriod(7); // o perÃ­odo escolhido vale para todas as abas
+
+const EVENT_LABELS = {
+  site_blocked: 'Tentou abrir site bloqueado',
+  search_blocked: 'Pesquisa bloqueada',
+  image_blocked: 'Imagens bloqueadas na pÃ¡gina',
+};
+const TABS = [['overview', 'VisÃ£o geral'], ['attempts', 'Tentativas'], ['blocks', 'Bloqueios'], ['report', 'RelatÃ³rio']];
+
+function openPeriodModal(onApply) {
+  const dlg = openModal();
+  const today = todayKey();
+  const from = h('input', { type: 'date', value: period.from, max: today });
+  const to = h('input', { type: 'date', value: period.to, max: today });
+  const err = h('div', { class: 'error', role: 'alert' });
+  const apply = (p) => { dlg.close(); onApply(p); };
+  dlg.set(
+    h('h2', {}, 'PerÃ­odo'),
+    h('div', { class: 'actions left' }, ...[7, 30, 90].map((n) => h('button', { type: 'button', class: period.preset === n ? 'active' : null, onclick: () => apply(presetPeriod(n)) }, `${n} dias`))),
+    h('label', {}, 'Ou escolha as datas'),
+    h('div', { class: 'inline-form' }, from, h('span', {}, 'atÃ©'), to,
+      h('button', { type: 'button', class: 'primary', onclick: () => {
+        if (!from.value || !to.value || from.value > to.value) { err.textContent = 'Confira as datas.'; return; }
+        apply({ preset: null, from: from.value, to: to.value });
+      } }, 'Aplicar')),
+    err);
+}
+
+function statusStrip(p) {
+  if (p.status === 'invited') {
+    return h('div', { class: 'banner warn' }, 'Aguardando consentimento e vÃ­nculo. Nenhum registro deste paciente estÃ¡ disponÃ­vel no painel.');
+  }
+  if (p.status === 'revoked') {
+    return h('div', { class: 'banner warn' }, `VÃ­nculo encerrado pelo paciente${p.revokedAt ? ` em ${fmtDMY(dayFmt.format(p.revokedAt))}` : ''}. Os dados abaixo sÃ£o do perÃ­odo em que o acompanhamento estava ativo.`);
+  }
+  return h('div', { class: 'banner ok strip' },
+    h('strong', {}, 'ExtensÃ£o vinculada'),
+    h('span', {}, `Consentimento registrado Â· ${p.consentAt ? fmtDMY(dayFmt.format(p.consentAt)) : 'â€”'}`),
+    h('span', {}, p.lastSeenAt ? `Sincronizada em ${fmtDMHM(p.lastSeenAt)}` : 'Aguardando a primeira sincronizaÃ§Ã£o'));
+}
+
+function overviewTab(report) {
+  const { totals: t, byDay, byHourIntentional, distinctDomains, daysWithRecords, lastEvent } = report;
+  const short = byDay.length <= 7;
+  const labels = byDay.map((d) => (short ? weekday(d.date) : fmtShort(d.date)));
+  const every = short ? 1 : Math.ceil(byDay.length / 12);
+
+  const attempts = byDay.map((d) => d.site_blocked + d.search_blocked);
+  const attemptsChart = barChart({
+    title: 'Tentativas bloqueadas por dia', labels, labelEvery: every, width: 480, height: 240,
+    series: [{ className: 's-bar', values: attempts }],
+    tooltips: byDay.map((d, i) => `${fmtDay(d.date)}: ${plural(attempts[i], 'tentativa', 'tentativas')}`),
+  });
+  const imagesChart = lineChart({ title: 'Imagens ocultadas por dia', width: 480, height: 240, labels, values: byDay.map((d) => d.image_blocked) });
+
+  // Faixa de 6 h com mais tentativas (0â€“6, 6â€“12, 12â€“18, 18â€“24).
+  const bands = [0, 6, 12, 18].map((s) => ({ s, n: byHourIntentional.slice(s, s + 6).reduce((a, b) => a + b, 0) }));
+  const peak = bands.reduce((a, b) => (b.n > a.n ? b : a));
+
+  return [
+    h('div', { class: 'stats' },
+      kpi('Tentativas de acesso bloqueadas', t.intentional, 'Somente eventos de navegaÃ§Ã£o'),
+      kpi('DomÃ­nios distintos', distinctDomains, 'DomÃ­nios com bloqueios no perÃ­odo'),
+      kpi('Dias com registros', `${daysWithRecords} de ${byDay.length}`, 'Coleta disponÃ­vel no perÃ­odo'),
+      kpi('Imagens ocultadas', t.image_blocked, 'Contadas separadamente dos acessos')),
+    h('div', { class: 'cols two' },
+      h('div', { class: 'card' }, h('h2', {}, 'Tentativas bloqueadas por dia'), h('p', { class: 'small muted' }, `Eventos de navegaÃ§Ã£o bloqueados Â· total ${t.intentional}`), attemptsChart),
+      h('div', { class: 'card' }, h('h2', {}, 'Imagens ocultadas por dia'), h('p', { class: 'small muted' }, `Eventos de ocultaÃ§Ã£o de imagens Â· total ${t.image_blocked}`), imagesChart)),
+    h('div', { class: 'cols two' },
+      h('div', { class: 'card' },
+        h('h2', {}, peak.n ? `Maior volume entre ${peak.s}h e ${peak.s + 6}h` : 'Maior volume'),
+        h('p', { class: 'small muted' }, peak.n ? `${peak.n} das ${t.intentional} tentativas registradas. Fuso: ${tzLabel()}.` : 'Ainda nÃ£o hÃ¡ tentativas neste perÃ­odo.')),
+      h('div', { class: 'card' },
+        h('h2', {}, lastEvent ? `Ãšltimo registro Â· ${fmtDMHM(lastEvent.ts).replace(' Â· ', ', ')}` : 'Ãšltimo registro'),
+        h('p', { class: 'small muted' }, lastEvent ? `${lastEvent.domain} Â· ${EVENT_LABELS[lastEvent.type] ?? lastEvent.type}` : 'Nenhum registro atÃ© agora.'))),
+  ];
+}
+
+function attemptsTab(patientId, firstPage) {
+  const tbody = h('tbody');
+  const moreBtn = h('button', { type: 'button' }, 'Ver mais');
+  let last = null;
+  const add = (list) => {
+    for (const e of list) {
+      tbody.append(h('tr', {}, h('td', {}, fmtDMHM(e.ts)), h('td', {}, e.domain), h('td', {}, EVENT_LABELS[e.type] ?? e.type), h('td', { class: 'num' }, e.count)));
+    }
+    if (list.length) last = list[list.length - 1].ts;
+    moreBtn.hidden = list.length < 50;
+  };
+  moreBtn.addEventListener('click', async () => {
+    moreBtn.disabled = true;
+    try { add((await api('GET', `/api/patients/${patientId}/events?limit=50&before=${last}`)).events); }
+    catch (ex) { alert(ex.message); }
+    moreBtn.disabled = false;
+  });
+  add(firstPage);
+  return [h('div', { class: 'card' },
+    h('h2', {}, 'HistÃ³rico de tentativas'),
+    firstPage.length
+      ? h('div', { class: 'table-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['Data e horÃ¡rio', 'DomÃ­nio registrado', 'Evento', 'Qtd.'].map((t, i) => h('th', { class: i === 3 ? 'num' : null }, t)))), tbody))
+      : h('p', { class: 'muted' }, 'Nenhum evento registrado ainda.'),
+    moreBtn)];
+}
+
+const soonCard = (text) => h('div', { class: 'card empty' }, h('p', {}, text));
+
+async function renderPatient(id, tab = 'overview') {
+  const my = ++renderId;
+  view.replaceChildren(h('p', { class: 'muted' }, 'Carregando...'));
+  const { patient: p } = await api('GET', `/api/patients/${id}`);
+  if (my !== renderId) return;
+  if (!TABS.some(([key]) => key === tab)) tab = 'overview';
+
+  let report = null;
+  let events = [];
+  if (p.status !== 'invited') {
+    const wantEvents = tab === 'attempts';
+    [report, events] = await Promise.all([
+      api('GET', `/api/patients/${id}/report?from=${period.from}&to=${period.to}&tz=${encodeURIComponent(TZ)}`),
+      wantEvents ? api('GET', `/api/patients/${id}/events?limit=50`).then((r) => r.events) : [],
+    ]);
+    if (my !== renderId) return;
+  }
+  const rerender = () => renderPatient(id, tab).catch(renderError);
+
+  const newCode = async () => {
+    try {
+      const r = await api('POST', `/api/patients/${id}/pair-code`, {});
+      openModal(rerender).set(codePanel(r));
+    } catch (ex) { alert(ex.message); }
+  };
+  const remove = async () => {
+    if (!confirm(`Apagar ${p.displayName}? Isso remove o paciente e todos os dados dele. NÃ£o dÃ¡ para desfazer.`)) return;
+    try {
+      await api('DELETE', `/api/patients/${id}`);
+      location.hash = '#/patients';
+    } catch (ex) { alert(ex.message); }
+  };
+
+  const range = report?.range ?? period;
+  const head = h('div', { class: 'page-head' },
+    h('div', {},
+      h('a', { href: '#/patients', class: 'small no-print' }, 'â† Voltar aos pacientes'),
+      h('h1', {}, p.displayName),
+      h('p', {}, `${patientCode(p)} Â· Acompanhamento desde ${fmtDMY(dayFmt.format(p.consentAt ?? p.createdAt))}`)),
+    h('div', { class: 'actions no-print' },
+      p.status !== 'invited' && h('button', { type: 'button', onclick: () => openPeriodModal((np) => { period = np; rerender(); }) }, fmtRange(range.from, range.to)),
+      p.status !== 'invited' && h('a', { class: 'btn primary', href: `#/patients/${id}/report` }, 'Preparar relatÃ³rio')));
+
+  const tabs = h('div', { class: 'tabs card' }, TABS.map(([key, label]) =>
+    h('a', { class: `btn${key === tab ? ' active' : ''}`, href: key === 'overview' ? `#/patients/${id}` : `#/patients/${id}/${key}` }, label)));
+
+  const body = [];
+  if (p.status === 'invited') {
+    body.push(statusStrip(p), h('div', { class: 'card' },
+      h('h2', {}, 'Aguardando o paciente vincular a extensÃ£o'),
+      h('p', {}, 'Assim que ele digitar o cÃ³digo e aceitar o compartilhamento, os registros aparecem aqui.'),
+      h('p', { class: 'muted small' }, p.pairCodePending ? 'HÃ¡ um cÃ³digo vÃ¡lido. Se ele foi perdido, gere outro.' : 'O cÃ³digo anterior expirou. Gere um novo.')));
+  } else if (tab === 'overview') {
+    body.push(statusStrip(p), ...overviewTab(report));
+  } else if (tab === 'attempts') {
+    body.push(...attemptsTab(id, events));
+  } else if (tab === 'blocks') {
+    body.push(soonCard('Os bloqueios configurados aparecerÃ£o aqui (passo 5).'));
+  } else {
+    body.push(soonCard('O relatÃ³rio individual aparecerÃ¡ aqui (passo 6).'));
+  }
+
+  body.push(h('div', { class: 'card manage no-print' },
+    h('h2', {}, 'Gerenciar paciente'),
+    h('div', { class: 'actions' },
+      p.status !== 'active' && h('button', { type: 'button', onclick: newCode }, 'Novo cÃ³digo de convite'),
+      report && tab === 'overview' && h('button', { type: 'button', onclick: () => window.print() }, 'Imprimir / salvar PDF'),
+      h('button', { type: 'button', class: 'danger', onclick: remove }, 'Apagar paciente'))));
+
+  view.replaceChildren(head, p.status === 'invited' ? '' : tabs, ...body);
+}
+
+/* ---------- navegaÃ§Ã£o ---------- */
+function renderError(e) {
+  if (e?.status === 401) return;
+  view.replaceChildren(h('div', { class: 'card' },
+    h('h2', {}, e?.status === 404 ? 'NÃ£o encontrado' : 'Algo deu errado'),
+    h('p', {}, e?.message || 'Erro inesperado.'),
+    h('a', { class: 'btn', href: '#/patients' }, 'Voltar aos pacientes')));
+}
+
+// Marca o item do menu e escreve o caminho (breadcrumb) da barra superior.
+function setShell(section, crumbs) {
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.nav === section));
+  document.getElementById('crumbs').textContent = crumbs;
+}
+
+function renderSoon(title) {
+  renderId++;
+  view.replaceChildren(
+    h('div', { class: 'page-head' }, h('h1', {}, title)),
+    h('div', { class: 'card empty' }, h('p', {}, 'Esta tela ainda estÃ¡ em construÃ§Ã£o.')));
+}
+
+async function route() {
+  document.body.classList.toggle('public', !session);
+  if (!session) return renderAuth();
+  document.getElementById('whoName').textContent = session.psychologist.name;
+  document.getElementById('whoRole').textContent = session.psychologist.clinic || 'PsicÃ³logo(a)';
+  const parts = (location.hash || '#/').slice(2).split('/').filter(Boolean);
+  try {
+    if (parts[0] === 'patients' && parts[1]) {
+      setShell('patients', 'Pacientes / Acompanhamento individual');
+      await renderPatient(parts[1], parts[2]);
+    } else if (parts[0] === 'attempts') {
+      setShell('attempts', 'Acompanhamento / HistÃ³rico de tentativas');
+      renderSoon('HistÃ³rico de tentativas');
+    } else if (parts[0] === 'reports') {
+      setShell('reports', 'Acompanhamento / RelatÃ³rios');
+      renderSoon('RelatÃ³rios');
+    } else {
+      setShell('patients', 'Acompanhamento / Pacientes');
+      await renderPatients();
+    }
+  } catch (e) {
+    renderError(e);
+  }
+}
+
+document.getElementById('logout').addEventListener('click', () => {
+  setSession(null);
+  location.hash = '#/login';
+  route();
+});
+window.addEventListener('hashchange', route);
+route();
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\dashboard\charts.js ===
+// GrÃ¡ficos de barras em SVG, sem biblioteca.
+const NS = 'http://www.w3.org/2000/svg';
+
+function s(tag, attrs = {}, ...children) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  for (const c of children) el.append(c);
+  return el;
+}
+
+// Passo "redondo" para a escala (1, 2, 5, 10, 20, 50...).
+function niceStep(x) {
+  const pow = 10 ** Math.floor(Math.log10(x));
+  const n = x / pow;
+  const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+  return Math.max(1, m * pow);
+}
+
+/**
+ * Barras empilhadas.
+ * series: [{ className, values: [] }] (de baixo para cima); tooltips: um texto por barra.
+ */
+export function barChart({ labels, series, tooltips, title, labelEvery = 1, width = 720, height = 220 }) {
+  const m = { l: 38, r: 8, t: 10, b: 24 };
+  const pw = width - m.l - m.r;
+  const ph = height - m.t - m.b;
+  const n = labels.length;
+  const totals = labels.map((_, i) => series.reduce((sum, sr) => sum + sr.values[i], 0));
+  const maxTotal = Math.max(1, ...totals);
+  const step = niceStep(maxTotal / 4);
+  const top = Math.ceil(maxTotal / step) * step;
+  const y = (v) => m.t + ph - (v / top) * ph;
+
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, class: 'chart', role: 'img', 'aria-label': title });
+
+  for (let v = 0; v <= top; v += step) {
+    svg.append(s('line', { class: 'grid', x1: m.l, x2: width - m.r, y1: y(v), y2: y(v) }));
+    svg.append(s('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+  }
+
+  const slot = pw / n;
+  const bw = Math.max(2, slot * 0.68);
+  labels.forEach((label, i) => {
+    const x = m.l + slot * i + (slot - bw) / 2;
+    let acc = 0;
+    for (const sr of series) {
+      const v = sr.values[i];
+      if (!v) continue;
+      const yTop = y(acc + v);
+      svg.append(s('rect', { class: sr.className, x, y: yTop, width: bw, height: y(acc) - yTop }));
+      acc += v;
+    }
+    // Ãrea transparente por cima de cada coluna: dÃ¡ o tooltip nativo, mesmo para barras pequenas.
+    svg.append(s('rect', { class: 'hit', x: m.l + slot * i, y: m.t, width: slot, height: ph }, s('title', {}, tooltips[i])));
+    if (i % labelEvery === 0) {
+      svg.append(s('text', { x: m.l + slot * i + slot / 2, y: height - 7, 'text-anchor': 'middle' }, label));
+    }
+  });
+  return svg;
+}
+/**
+ * GrÃ¡fico de linhas.
+ * series: [{ className, values: [] }]; tooltips: um texto por ponto.
+ */
+export function lineChart({ labels, values, tooltips, title, labelEvery = 1, width = 720, height = 220 }) {
+  const m = { l: 38, r: 8, t: 10, b: 24 };
+  const pw = width - m.l - m.r;
+  const ph = height - m.t - m.b;
+  const n = labels.length;
+  const maxVal = Math.max(1, ...values);
+  const step = niceStep(maxVal / 4);
+  const top = Math.ceil(maxVal / step) * step;
+  const y = (v) => m.t + ph - (v / top) * ph;
+  const slot = pw / n;
+  const x = (i) => m.l + slot * i + slot / 2;
+
+  const svg = s('svg', { viewBox: `0 0 ${width} ${height}`, class: 'chart', role: 'img', 'aria-label': title });
+
+  for (let v = 0; v <= top; v += step) {
+    svg.append(s('line', { class: 'grid', x1: m.l, x2: width - m.r, y1: y(v), y2: y(v) }));
+    svg.append(s('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+  }
+
+  if (n > 1) {
+    svg.append(s('polyline', {
+      class: 's-line', fill: 'none', stroke: '#4f94f6', 'stroke-width': 2, 'stroke-linejoin': 'round',
+      points: values.map((v, i) => `${x(i)},${y(v)}`).join(' '),
+    }));
+  }
+  values.forEach((v, i) => {
+    svg.append(s('circle', { class: 's-dot', cx: x(i), cy: y(v), r: 3, fill: '#4f94f6' }));
+    svg.append(s('rect', { class: 'hit', x: m.l + slot * i, y: m.t, width: slot, height: ph },
+      s('title', {}, tooltips?.[i] ?? `${labels[i]}: ${v}`)));
+    if (i % labelEvery === 0) {
+      svg.append(s('text', { x: x(i), y: height - 7, 'text-anchor': 'middle' }, labels[i]));
+    }
+  });
+  return svg;
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\dashboard\index.html ===
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NÃ£o Clique â€” Painel do psicÃ³logo</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="public">
+  <div class="app">
+    <aside class="sidebar no-print">
+      <a class="logo" href="#/patients"><img src="assets/logo.svg" alt="NÃ£o Clique"></a>
+      <div class="eyebrow">Ãrea do psicÃ³logo</div>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#/patients" data-nav="patients">Pacientes</a>
+        <a href="#/attempts" data-nav="attempts">HistÃ³rico de tentativas</a>
+        <a href="#/reports" data-nav="reports">RelatÃ³rios</a>
+      </nav>
+      <div class="privacy-note">
+        <strong>Cuidado com privacidade</strong>
+        <p>Acesso restrito aos seus pacientes e aos dados consentidos.</p>
+      </div>
+      <div class="sidebar-user">
+        <strong id="whoName"></strong>
+        <span class="small muted" id="whoRole"></span>
+        <button id="logout" class="link" type="button">Sair</button>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar no-print" id="topbar">
+        <div class="crumbs" id="crumbs"></div>
+        <span class="restricted">Acesso profissional restrito</span>
+      </header>
+      <main id="view" tabindex="-1"></main>
+      <footer class="footer no-print">NÃ£o Clique Â· Apoio ao acompanhamento.</footer>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\dashboard\style.css ===
+/* NÃ£o Clique â€” painel do psicÃ³logo
+   Cores aproximadas dos designs: ajuste os valores em :root se o Figma tiver outros. */
+:root {
+  --brand: #6b3fa0; --brand-dark: #583380; --brand-text: #ffffff;
+  --lilac: #efe8f8; --lilac-2: #f5f1fb; --lilac-line: #e2d6f1;
+  --bg: #f7f7f9; --card: #ffffff; --text: #24202c; --muted: #6f6b7a; --border: #e8e5ee;
+  --ok: #2f7d55; --ok-bg: #e9f6ee; --warn: #a56f14; --warn-bg: #fff5df; --danger: #b3382f;
+  --c-site: #b3382f; --c-search: #d9822b; --c-image: #a9a3b8; --c-bar: #4f8ef7;
+  --radius: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 650; }
+a { color: var(--brand); }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.eyebrow { font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* ---------- Estrutura: sidebar + conteÃºdo ---------- */
+.app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+.sidebar { background: var(--card); border-right: 1px solid var(--border); padding: 22px 16px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.logo { display: block; margin-bottom: 14px; }
+.logo img { display: block; width: 150px; height: auto; }
+.nav { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 12px; }
+.nav a { padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; }
+.nav a:hover { background: var(--lilac-2); color: var(--text); }
+.nav a.active { background: var(--lilac); color: var(--brand); font-weight: 650; }
+.privacy-note { background: var(--bg); border-radius: 12px; padding: 12px; font-size: .78rem; color: var(--muted); }
+.privacy-note strong { display: block; color: var(--text); font-size: .8rem; margin-bottom: 4px; }
+.privacy-note p { margin: 0; }
+.sidebar-user { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: .85rem; }
+.sidebar-user strong { font-weight: 650; }
+.sidebar-user .link { align-self: flex-start; margin-top: 2px; font-size: .78rem; }
+
+.content { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .78rem; }
+.crumbs { color: var(--muted); }
+.restricted { color: var(--brand); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 650; white-space: nowrap; }
+main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px 32px 40px; }
+main:focus { outline: none; }
+.footer { margin: 0 32px 24px; padding: 12px; text-align: center; background: var(--lilac); color: var(--muted); border-radius: 10px; font-size: .75rem; }
+
+/* Tela de login/cadastro: sem sidebar nem barra superior */
+body.public .sidebar, body.public .topbar, body.public .footer { display: none; }
+body.public .app { grid-template-columns: 1fr; }
+body.public main { max-width: 440px; padding-top: 56px; }
+
+/* ---------- CabeÃ§alhos de pÃ¡gina ---------- */
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.page-head p { margin: 6px 0 0; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- Cards, KPIs ---------- */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+.stat .label { color: var(--muted); font-size: .8rem; }
+.stat .value { font-size: 2rem; font-weight: 700; line-height: 1.25; margin: 2px 0; }
+.stat .delta { font-size: .78rem; }
+.delta.up { color: var(--danger); } .delta.down { color: var(--ok); } .delta.flat { color: var(--muted); }
+
+/* ---------- BotÃµes ---------- */
+button, .btn { font: inherit; font-size: .85rem; font-weight: 600; padding: 9px 16px; border-radius: 999px; border: 0; background: var(--lilac); color: var(--brand); cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .btn:hover { background: var(--lilac-line); }
+button.primary, .btn.primary { background: var(--brand); color: var(--brand-text); }
+button.primary:hover, .btn.primary:hover { background: var(--brand-dark); }
+button.danger { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px currentColor; }
+button.link { background: none; color: var(--brand); padding: 0; font-weight: 500; border-radius: 0; }
+button.link:hover { background: none; text-decoration: underline; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* ---------- Abas em pÃ­lula ---------- */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button.active, .tabs .btn.active, button.active { background: var(--brand); color: var(--brand-text); }
+
+/* ---------- FormulÃ¡rios ---------- */
+label { display: block; font-size: .8rem; font-weight: 600; margin: 14px 0 6px; }
+input, select { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+input[type=date] { width: auto; }
+.error { color: var(--danger); font-size: .88rem; min-height: 1.2em; margin-top: 8px; }
+.hint { color: var(--muted); font-size: .78rem; margin-top: 4px; }
+.auth { margin: 0 auto; }
+.auth-logo { display: block; width: 170px; margin: 0 0 12px; }
+.inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ---------- Tabelas ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 14px 12px; vertical-align: middle; font-size: .88rem; }
+th { font-size: .68rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; background: var(--bg); }
+th:first-child { border-radius: 10px 0 0 10px; } th:last-child { border-radius: 0 10px 10px 0; }
+td { border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Estados (pÃ­lulas) e faixas de aviso ---------- */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--lilac-2); color: var(--muted); margin-right: 4px; }
+.badge.active { color: var(--ok); background: var(--ok-bg); }
+.badge.invited { color: var(--warn); background: var(--warn-bg); }
+.badge.revoked { color: var(--muted); background: var(--bg); }
+.badge.alert { color: var(--danger); background: #fbeceb; }
+.banner { border-radius: 12px; padding: 12px 16px; font-size: .85rem; margin-bottom: 16px; background: var(--lilac); color: var(--brand); }
+.banner.ok { background: var(--ok-bg); color: var(--ok); }
+.banner.warn { background: var(--warn-bg); color: var(--warn); }
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+
+/* ---------- GrÃ¡ficos ---------- */
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; margin-bottom: 8px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: rgba(111, 63, 160, .08); }
+.chart .line { fill: none; stroke: var(--c-bar); stroke-width: 2; }
+.chart .dot { fill: var(--c-bar); }
+.s-site { fill: var(--c-site); } .s-search { fill: var(--c-search); } .s-image { fill: var(--c-image); } .s-bar { fill: var(--c-bar); }
+i.s-site { background: var(--c-site); } i.s-search { background: var(--c-search); } i.s-image { background: var(--c-image); } i.s-bar { background: var(--c-bar); }
+
+.cols { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) { .cols.two { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Janelas (modal) ---------- */
+dialog { border: 1px solid var(--border); border-radius: 16px; background: var(--card); color: var(--text); padding: 24px; max-width: 480px; width: calc(100% - 32px); }
+dialog::backdrop { background: rgba(36, 32, 44, .45); }
+dialog .actions { margin-top: 16px; justify-content: flex-end; }
+.code { font: 700 2rem/1.2 ui-monospace, Consolas, monospace; letter-spacing: .15em; text-align: center; padding: 16px; background: var(--lilac); color: var(--brand); border-radius: 12px; margin: 14px 0 8px; user-select: all; }
+ol.steps { padding-left: 20px; margin: 10px 0; }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; }
+  .logo { margin: 0; } .logo img { width: 110px; }
+  .sidebar .eyebrow, .privacy-note { display: none; }
+  .nav { flex-direction: row; flex-wrap: wrap; margin: 0; }
+  .sidebar-user { margin: 0 0 0 auto; align-items: flex-end; }
+  .topbar { padding: 12px 16px; }
+  main { padding: 20px 16px 32px; }
+  .footer { margin: 0 16px 16px; }
+}
+
+/* ---------- ImpressÃ£o ---------- */
+.print-only { display: none; }
+@media print {
+  :root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --border: #bbb; }
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  .app { display: block; }
+  main { padding: 0; max-width: none; }
+  .card, .stat { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Telas de pacientes e acompanhamento ---------- */
+.strong { font-weight: 650; }
+.t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-muted { color: var(--muted); }
+.overview-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-head h2 { margin: 0; }
+input.search { width: 280px; max-width: 100%; border-radius: 999px; padding: 8px 14px; font-size: .82rem; }
+td.act { text-align: right; white-space: nowrap; }
+a.arrow { font-size: .85rem; font-weight: 600; text-decoration: none; }
+a.arrow:hover { text-decoration: underline; }
+.tabs.card { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; }
+.tabs .btn { padding: 7px 16px; }
+.tabs .btn.active { background: var(--brand); color: var(--brand-text); }
+.banner.strip { display: flex; gap: 8px 32px; flex-wrap: wrap; justify-content: space-between; }
+.actions.left { justify-content: flex-start; margin: 8px 0 0; }
+.card.manage { background: transparent; border-style: dashed; }
+.card.manage h2 { font-size: .85rem; color: var(--muted); }
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\scripts\seed-demo.mjs ===
+// Cria dados de demonstraÃ§Ã£o pela prÃ³pria API (o servidor precisa estar rodando).
+//   npm start      (num terminal)
+//   npm run seed   (em outro)
+const BASE = process.env.BASE ?? 'http://127.0.0.1:3000';
+const EMAIL = 'demo@naoclique.local';
+const PASSWORD = 'demo-senha-123';
+const DAY = 86400000;
+
+async function call(method, path, body, token) {
+  const res = await fetch(BASE + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const raw = await res.text();
+  const data = raw ? JSON.parse(raw) : null;
+  if (!res.ok) throw new Error(`${method} ${path} -> ${res.status} ${data?.error ?? ''}`);
+  return data;
+}
+
+// Gerador pseudoaleatÃ³rio fixo, para o demo sempre sair parecido.
+let seed = 42;
+const rand = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+
+let auth;
+try {
+  auth = await call('POST', '/api/auth/register', { name: 'Dra. Demo', email: EMAIL, password: PASSWORD, clinic: 'ClÃ­nica DemonstraÃ§Ã£o' });
+} catch {
+  auth = await call('POST', '/api/auth/login', { email: EMAIL, password: PASSWORD });
+}
+
+const created = await call('POST', '/api/patients', { displayName: 'Paciente Demo' }, auth.token);
+const { deviceToken } = await call('POST', '/api/pair', { code: created.pairCode, consent: true, deviceName: 'Demo' });
+
+const adultSites = ['xvideos.com', 'pornhub.com', 'xnxx.com', 'xhamster.com'];
+const pages = ['google.com', 'reddit.com', 'twitter.com', 'imgur.com', 'pinterest.com'];
+const now = Date.now();
+const events = [];
+for (let daysAgo = 29; daysAgo >= 0; daysAgo--) {
+  const improving = daysAgo / 29; // mais tentativas no comeÃ§o, menos agora
+  const attempts = Math.floor(rand() * (1 + 4 * improving));
+  for (let i = 0; i < attempts; i++) {
+    const night = rand() < 0.6; // a maioria Ã  noite
+    const ts = now - daysAgo * DAY - Math.floor((night ? 0 : 8 * 3600_000) + rand() * 6 * 3600_000);
+    events.push({ t: ts, type: rand() < 0.65 ? 'site_blocked' : 'search_blocked', domain: pick(adultSites), count: 1 });
+  }
+  const imageEvents = Math.floor(rand() * 3);
+  for (let i = 0; i < imageEvents; i++) {
+    events.push({ t: now - daysAgo * DAY - Math.floor(rand() * 12 * 3600_000), type: 'image_blocked', domain: pick(pages), count: 1 + Math.floor(rand() * 25) });
+  }
+}
+// sÃ³ eventos jÃ¡ ocorridos, sem repetir o mesmo instante
+const unique = new Map(events.filter((e) => e.t < now).map((e) => [`${e.t}|${e.type}|${e.domain}`, e]));
+const list = [...unique.values()];
+for (let i = 0; i < list.length; i += 400) await call('POST', '/api/events', { events: list.slice(i, i + 400) }, deviceToken);
+
+console.log(`\nDados de demonstraÃ§Ã£o criados (${list.length} eventos).`);
+console.log(`\nLogin do psicÃ³logo:  ${EMAIL}  /  ${PASSWORD}`);
+console.log(`Paciente: ${created.patient.displayName} (id ${created.patient.id})`);
+console.log(`\nRelatÃ³rio: GET ${BASE}/api/patients/${created.patient.id}/report  (com o token do login)\n`);
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\app.js ===
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadConfig } from './config.js';
+import { openDb, tx } from './db.js';
+import {
+  DUMMY_HASH, formatPairCode, generatePairCode, hashPassword, hashToken, newDeviceToken,
+  normalizePairCode, signToken, verifyPassword, verifyToken,
+} from './auth.js';
+import { HttpError, applyCors, bearerToken, clientIp, readJson, sendJson, setSecurityHeaders } from './http.js';
+import { RateLimiter } from './rateLimit.js';
+import { addDays, buildReport, daysBetween, isValidDay, isValidTz, todayKey } from './report.js';
+
+const DAY = 86400000;
+const EVENT_TYPES = new Set(['site_blocked', 'image_blocked', 'search_blocked']);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DOMAIN_RE = /^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/;
+
+const ok = (body, status = 200) => ({ status, body });
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+// O dashboard nÃ£o usa scripts nem estilos inline; a polÃ­tica abaixo bloqueia qualquer coisa fora do prÃ³prio servidor.
+const DASHBOARD_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+
+function text(value, min, max, label) {
+  if (typeof value !== 'string') throw new HttpError(400, `${label} Ã© obrigatÃ³rio.`);
+  const s = value.trim();
+  if (s.length < min || s.length > max) throw new HttpError(400, `${label} deve ter entre ${min} e ${max} caracteres.`);
+  return s;
+}
+
+export function createApp(overrides = {}) {
+  const cfg = loadConfig(overrides);
+  const db = openDb(cfg.dbPath);
+  const limiter = new RateLimiter();
+  const routes = [];
+    const dashboardDir = resolve(overrides.dashboardDir ?? fileURLToPath(new URL('../dashboard/', import.meta.url)));
+
+  async function serveDashboard(req, res, pathname) {
+    let rel;
+    try { rel = decodeURIComponent(pathname); } catch { throw new HttpError(404, 'NÃ£o encontrado.'); }
+    if (rel.endsWith('/')) rel += 'index.html';
+    const file = resolve(dashboardDir, '.' + rel);
+    if (!file.startsWith(dashboardDir + sep)) throw new HttpError(404, 'NÃ£o encontrado.'); // bloqueia ../
+    let data;
+    try { data = await readFile(file); } catch { throw new HttpError(404, 'NÃ£o encontrado.'); }
+    res.writeHead(200, {
+      'Content-Type': MIME[extname(file)] ?? 'application/octet-stream',
+      'Content-Length': data.length,
+      'Content-Security-Policy': DASHBOARD_CSP,
+      'X-Frame-Options': 'DENY',
+    });
+    res.end(data);
+  }
+
+  const route = (method, path, auth, handler) => {
+    const keys = [];
+    const re = new RegExp('^' + path.replace(/:([a-zA-Z]+)/g, (_, k) => (keys.push(k), '([^/]+)')) + '/?$');
+    routes.push({ method, re, keys, auth, handler });
+  };
+
+  /* ---------- AutenticaÃ§Ã£o ---------- */
+  function authPsychologist(req) {
+    const payload = verifyToken(cfg.secret, bearerToken(req));
+    if (!payload || payload.typ !== 'psy') throw new HttpError(401, 'SessÃ£o invÃ¡lida ou expirada.');
+    const psy = db.prepare('SELECT id, name, email, clinic FROM psychologists WHERE id = ?').get(payload.sub);
+    if (!psy) throw new HttpError(401, 'SessÃ£o invÃ¡lida ou expirada.');
+    return psy;
+  }
+
+  function authDevice(req) {
+    const token = bearerToken(req);
+    if (!token) throw new HttpError(401, 'Dispositivo nÃ£o autenticado.');
+    const row = db
+      .prepare(
+        `SELECT d.id AS device_id, d.revoked_at AS device_revoked, p.id AS patient_id, p.status, p.display_name, p.psychologist_id, p.consent_at
+         FROM devices d JOIN patients p ON p.id = d.patient_id WHERE d.token_hash = ?`
+      )
+      .get(hashToken(token));
+    if (!row) throw new HttpError(401, 'Dispositivo nÃ£o autenticado.');
+    // Dispositivo conhecido, mas sem vÃ­nculo ativo: a extensÃ£o usa esse cÃ³digo para voltar Ã  tela de vincular.
+    if (row.device_revoked || row.status !== 'active')
+      throw new HttpError(403, 'O vÃ­nculo com o psicÃ³logo foi encerrado.', 'vinculo_encerrado');
+    return row;
+  }
+
+  /* ---------- Helpers ---------- */
+  function publicPatient(p) {
+    const lastSeen = p.last_seen_at ?? null;
+    return {
+      id: p.id,
+      displayName: p.display_name,
+      status: p.status,
+      consentAt: p.consent_at ?? null,
+      revokedAt: p.revoked_at ?? null,
+      lastSeenAt: lastSeen,
+      createdAt: p.created_at,
+      pairCodePending: !!p.pair_code_hash && p.pair_code_expires > Date.now(),
+      noSignal: p.status === 'active' && (!lastSeen || Date.now() - lastSeen > cfg.offlineAlertMs),
+    };
+  }
+
+  function ownedPatient(psychologistId, idParam) {
+    const id = Number(idParam);
+    const patient = Number.isInteger(id)
+      ? db.prepare('SELECT * FROM patients WHERE id = ? AND psychologist_id = ?').get(id, psychologistId)
+      : null;
+    if (!patient) throw new HttpError(404, 'Paciente nÃ£o encontrado.');
+    return patient;
+  }
+
+  function issuePairCode(patientId) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = generatePairCode();
+      try {
+        db.prepare('UPDATE patients SET pair_code_hash = ?, pair_code_expires = ? WHERE id = ?').run(
+          hashToken(code), Date.now() + cfg.pairCodeTtlMs, patientId
+        );
+        return code;
+      } catch (e) {
+        if (!String(e.message).includes('UNIQUE')) throw e;
+      }
+    }
+    throw new HttpError(500, 'NÃ£o foi possÃ­vel gerar o cÃ³digo.');
+  }
+
+  const authPayload = (psy) => ({
+    token: signToken(cfg.secret, { sub: psy.id, typ: 'psy' }, cfg.tokenTtlSec),
+    psychologist: { id: psy.id, name: psy.name, email: psy.email, clinic: psy.clinic ?? null },
+  });
+
+  /* =====================  PSICÃ“LOGO  ===================== */
+
+  route('POST', '/api/auth/register', null, async ({ body, ip }) => {
+    if (!cfg.allowRegistration) throw new HttpError(403, 'Cadastro desativado. PeÃ§a um convite Ã  clÃ­nica.');
+    if (!limiter.hit(`register:${ip}`, 10, 3600_000)) throw new HttpError(429, 'Muitas tentativas. Tente mais tarde.');
+    const name = text(body.name, 2, 100, 'Nome');
+    const email = text(body.email, 5, 200, 'E-mail').toLowerCase();
+    if (!EMAIL_RE.test(email)) throw new HttpError(400, 'E-mail invÃ¡lido.');
+    if (typeof body.password !== 'string' || body.password.length < 10 || body.password.length > 200)
+      throw new HttpError(400, 'A senha deve ter pelo menos 10 caracteres.');
+    const clinic = body.clinic ? text(body.clinic, 1, 150, 'ClÃ­nica') : null;
+    if (db.prepare('SELECT 1 FROM psychologists WHERE email = ?').get(email)) throw new HttpError(409, 'E-mail jÃ¡ cadastrado.');
+    const hash = await hashPassword(body.password);
+    const info = db
+      .prepare('INSERT INTO psychologists (name, email, clinic, password_hash, created_at) VALUES (?, ?, ?, ?, ?)')
+      .run(name, email, clinic, hash, Date.now());
+    return ok(authPayload({ id: Number(info.lastInsertRowid), name, email, clinic }), 201);
+  });
+
+  route('POST', '/api/auth/login', null, async ({ body, ip }) => {
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+    if (limiter.blocked(`login-ip:${ip}`, 20) || limiter.blocked(`login-email:${email}`, 8))
+      throw new HttpError(429, 'Muitas tentativas. Tente de novo em alguns minutos.');
+    const psy = db.prepare('SELECT * FROM psychologists WHERE email = ?').get(email);
+    const valid = await verifyPassword(password, psy ? psy.password_hash : DUMMY_HASH);
+    if (!psy || !valid) {
+      limiter.hit(`login-ip:${ip}`, 20, 15 * 60_000);
+      limiter.hit(`login-email:${email}`, 8, 15 * 60_000);
+      throw new HttpError(401, 'E-mail ou senha incorretos.');
+    }
+    limiter.reset(`login-email:${email}`);
+    return ok(authPayload(psy));
+  });
+
+  route('GET', '/api/me', 'psy', ({ psy }) => ok({ psychologist: psy }));
+
+  route('POST', '/api/patients', 'psy', ({ psy, body }) => {
+    const displayName = text(body.displayName, 1, 80, 'Nome do paciente');
+    const info = db
+      .prepare('INSERT INTO patients (psychologist_id, display_name, status, created_at) VALUES (?, ?, ?, ?)')
+      .run(psy.id, displayName, 'invited', Date.now());
+    const id = Number(info.lastInsertRowid);
+    const code = issuePairCode(id);
+    const patient = db.prepare('SELECT * FROM patients WHERE id = ?').get(id);
+    return ok({ patient: publicPatient(patient), pairCode: formatPairCode(code), pairCodeExpiresAt: patient.pair_code_expires }, 201);
+  });
+
+  route('GET', '/api/patients', 'psy', ({ psy }) => {
+    const patients = db.prepare('SELECT * FROM patients WHERE psychologist_id = ? ORDER BY created_at DESC').all(psy.id);
+    const since = Date.now() - 7 * DAY;
+    const sums = db
+      .prepare(
+        `SELECT patient_id, type, SUM(count) AS c FROM events
+         WHERE ts >= ? AND patient_id IN (SELECT id FROM patients WHERE psychologist_id = ?)
+         GROUP BY patient_id, type`
+      )
+      .all(since, psy.id);
+    const lastRows = db
+      .prepare('SELECT patient_id, MAX(ts) AS ts FROM events WHERE patient_id IN (SELECT id FROM patients WHERE psychologist_id = ?) GROUP BY patient_id')
+      .all(psy.id);
+    const lastEventBy = new Map(lastRows.map((r) => [r.patient_id, r.ts]));
+    const byPatient = new Map();
+    for (const s of sums) {
+      const t = byPatient.get(s.patient_id) ?? { site_blocked: 0, image_blocked: 0, search_blocked: 0 };
+      t[s.type] = s.c;
+      byPatient.set(s.patient_id, t);
+    }
+    return ok({
+      patients: patients.map((p) => ({
+        ...publicPatient(p),
+        lastEventAt: lastEventBy.get(p.id) ?? null,
+        last7days: byPatient.get(p.id) ?? { site_blocked: 0, image_blocked: 0, search_blocked: 0 },
+      })),
+    });
+  });
+
+  route('GET', '/api/patients/:id', 'psy', ({ psy, params }) => {
+    const patient = ownedPatient(psy.id, params.id);
+    const consents = db.prepare('SELECT action, at FROM consent_log WHERE patient_id = ? ORDER BY at DESC').all(patient.id);
+    return ok({ patient: publicPatient(patient), consents });
+  });
+
+  // Gera um novo cÃ³digo (paciente ainda nÃ£o vinculado ou que encerrou o vÃ­nculo).
+  route('POST', '/api/patients/:id/pair-code', 'psy', ({ psy, params }) => {
+    const patient = ownedPatient(psy.id, params.id);
+    if (patient.status === 'active') throw new HttpError(409, 'Este paciente jÃ¡ estÃ¡ vinculado.');
+    db.prepare("UPDATE patients SET status = 'invited' WHERE id = ?").run(patient.id);
+    const code = issuePairCode(patient.id);
+    const updated = db.prepare('SELECT * FROM patients WHERE id = ?').get(patient.id);
+    return ok({ patient: publicPatient(updated), pairCode: formatPairCode(code), pairCodeExpiresAt: updated.pair_code_expires });
+  });
+
+  // Apaga o paciente e todos os dados dele (direito de eliminaÃ§Ã£o da LGPD).
+  route('DELETE', '/api/patients/:id', 'psy', ({ psy, params }) => {
+    const patient = ownedPatient(psy.id, params.id);
+    db.prepare('DELETE FROM patients WHERE id = ?').run(patient.id);
+    return undefined;
+  });
+
+  route('GET', '/api/patients/:id/events', 'psy', ({ psy, params, url }) => {
+    const patient = ownedPatient(psy.id, params.id);
+    const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') ?? '100', 10) || 100, 1), 500);
+    const before = Number(url.searchParams.get('before')) || Date.now() + 1;
+    const events = db
+      .prepare('SELECT ts, type, domain, count FROM events WHERE patient_id = ? AND ts < ? ORDER BY ts DESC LIMIT ?')
+      .all(patient.id, before, limit);
+    return ok({ events });
+  });
+
+  route('GET', '/api/patients/:id/report', 'psy', ({ psy, params, url }) => {
+    const patient = ownedPatient(psy.id, params.id);
+    const tz = url.searchParams.get('tz') || cfg.defaultTz;
+    if (!isValidTz(tz)) throw new HttpError(400, 'Fuso horÃ¡rio invÃ¡lido.');
+    const to = url.searchParams.get('to') || todayKey(tz);
+    const from = url.searchParams.get('from') || addDays(to, -29);
+    if (!isValidDay(from) || !isValidDay(to)) throw new HttpError(400, 'Datas devem estar no formato AAAA-MM-DD.');
+    if (from > to) throw new HttpError(400, 'A data inicial Ã© depois da final.');
+    const n = daysBetween(from, to) + 1;
+    if (n > 366) throw new HttpError(400, 'O perÃ­odo mÃ¡ximo Ã© de 366 dias.');
+
+    const prevTo = addDays(from, -1);
+    const prevFrom = addDays(prevTo, -(n - 1));
+    // Margem de 1 dia para cada lado; o filtro exato por dia (no fuso pedido) Ã© feito no relatÃ³rio.
+    const minTs = Date.parse(prevFrom + 'T00:00:00Z') - DAY;
+    const maxTs = Date.parse(to + 'T00:00:00Z') + 2 * DAY;
+    const rows = db.prepare('SELECT ts, type, domain, count FROM events WHERE patient_id = ? AND ts >= ? AND ts < ?').all(patient.id, minTs, maxTs);
+    const last = db
+      .prepare("SELECT MAX(ts) AS ts FROM events WHERE patient_id = ? AND type IN ('site_blocked', 'search_blocked')")
+      .get(patient.id);
+    const lastEvent = db
+      .prepare('SELECT ts, type, domain FROM events WHERE patient_id = ? ORDER BY ts DESC LIMIT 1')
+      .get(patient.id);
+    return ok(buildReport({ patient: publicPatient(patient), rows, from, to, prevFrom, prevTo, tz, lastIntentionalTs: last?.ts ?? null, lastEvent: lastEvent ?? null }));
+  });
+
+  /* =====================  EXTENSÃƒO (PACIENTE)  ===================== */
+
+  route('POST', '/api/pair', null, ({ body, ip }) => {
+    if (limiter.blocked(`pair:${ip}`, 10)) throw new HttpError(429, 'Muitas tentativas. Tente de novo em alguns minutos.');
+    const fail = (msg) => {
+      limiter.hit(`pair:${ip}`, 10, 15 * 60_000);
+      throw new HttpError(400, msg);
+    };
+    if (body.consent !== true) throw new HttpError(400, 'Ã‰ preciso aceitar o compartilhamento de dados com o seu psicÃ³logo.');
+    const code = normalizePairCode(body.code);
+    if (code.length !== 8) return fail('CÃ³digo invÃ¡lido ou expirado.');
+    const patient = db
+      .prepare("SELECT * FROM patients WHERE pair_code_hash = ? AND pair_code_expires > ? AND status = 'invited'")
+      .get(hashToken(code), Date.now());
+    if (!patient) return fail('CÃ³digo invÃ¡lido ou expirado.');
+
+    const deviceName = typeof body.deviceName === 'string' ? body.deviceName.trim().slice(0, 80) : null;
+    const token = newDeviceToken();
+    const now = Date.now();
+    tx(db, () => {
+      db.prepare(
+        "UPDATE patients SET status = 'active', consent_at = ?, revoked_at = NULL, pair_code_hash = NULL, pair_code_expires = NULL, last_seen_at = ? WHERE id = ?"
+      ).run(now, now, patient.id);
+      db.prepare('INSERT INTO devices (patient_id, token_hash, name, created_at) VALUES (?, ?, ?, ?)').run(patient.id, hashToken(token), deviceName, now);
+      db.prepare("INSERT INTO consent_log (patient_id, action, at, ip) VALUES (?, 'granted', ?, ?)").run(patient.id, now, ip);
+    });
+    const psy = db.prepare('SELECT name, clinic FROM psychologists WHERE id = ?').get(patient.psychologist_id);
+    return ok({ deviceToken: token, patient: { displayName: patient.display_name }, psychologist: { name: psy.name, clinic: psy.clinic ?? null } });
+  });
+
+  route('GET', '/api/device/me', 'device', ({ device }) => {
+    const psy = db.prepare('SELECT name, clinic FROM psychologists WHERE id = ?').get(device.psychologist_id);
+    return ok({ linked: true, patient: { displayName: device.display_name }, psychologist: { name: psy.name, clinic: psy.clinic ?? null }, consentAt: device.consent_at });
+  });
+
+  route('POST', '/api/heartbeat', 'device', ({ device }) => {
+    db.prepare('UPDATE patients SET last_seen_at = ? WHERE id = ?').run(Date.now(), device.patient_id);
+    return ok({ ok: true });
+  });
+
+  route('POST', '/api/events', 'device', ({ device, body }) => {
+    if (!Array.isArray(body.events) || body.events.length === 0 || body.events.length > 500)
+      throw new HttpError(400, 'Envie entre 1 e 500 eventos.');
+    const now = Date.now();
+    const insert = db.prepare(
+      `INSERT INTO events (patient_id, device_id, ts, type, domain, count) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT (device_id, ts, type, domain) DO UPDATE SET count = MAX(count, excluded.count)`
+    );
+    let accepted = 0;
+    let rejected = 0;
+    tx(db, () => {
+      for (const e of body.events) {
+        const valid =
+          e && Number.isInteger(e.t) && e.t > now - 35 * DAY && e.t < now + 5 * 60_000 &&
+          EVENT_TYPES.has(e.type) &&
+          typeof e.domain === 'string' && DOMAIN_RE.test(e.domain.toLowerCase()) &&
+          Number.isInteger(e.count ?? 1) && (e.count ?? 1) >= 1 && (e.count ?? 1) <= 10000;
+        if (!valid) { rejected++; continue; }
+        insert.run(device.patient_id, device.device_id, e.t, e.type, e.domain.toLowerCase(), e.count ?? 1);
+        accepted++;
+      }
+      db.prepare('UPDATE patients SET last_seen_at = ? WHERE id = ?').run(now, device.patient_id);
+    });
+    return ok({ accepted, rejected });
+  });
+
+  // O prÃ³prio paciente encerra o vÃ­nculo (revoga o consentimento).
+  route('POST', '/api/unlink', 'device', ({ device, ip }) => {
+    const now = Date.now();
+    tx(db, () => {
+      db.prepare("UPDATE patients SET status = 'revoked', revoked_at = ? WHERE id = ?").run(now, device.patient_id);
+      db.prepare('UPDATE devices SET revoked_at = ? WHERE patient_id = ? AND revoked_at IS NULL').run(now, device.patient_id);
+      db.prepare("INSERT INTO consent_log (patient_id, action, at, ip) VALUES (?, 'revoked', ?, ?)").run(device.patient_id, now, ip);
+    });
+    return ok({ ok: true });
+  });
+
+  route('GET', '/health', null, () => ok({ ok: true }));
+
+  /* ---------- Servidor ---------- */
+  const server = createServer(async (req, res) => {
+    const started = Date.now();
+    let url;
+    let status = 500;
+    try {
+      setSecurityHeaders(res);
+      applyCors(req, res, cfg.corsOrigins);
+      if (req.method === 'OPTIONS') {
+        status = 204;
+        res.writeHead(204);
+        return res.end();
+      }
+      url = new URL(req.url, 'http://localhost');
+      if (req.method === 'GET' && !url.pathname.startsWith('/api/') && url.pathname !== '/health') {
+        status = 200;
+        return await serveDashboard(req, res, url.pathname);
+      }
+      let matched = null;
+      for (const r of routes) {
+        if (r.method !== req.method) continue;
+        const m = r.re.exec(url.pathname);
+        if (m) {
+          const params = {};
+          r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
+          matched = { r, params };
+          break;
+        }
+      }
+      if (!matched) throw new HttpError(404, 'Rota nÃ£o encontrada.');
+
+      const ctx = { req, res, url, params: matched.params, ip: clientIp(req, cfg.trustProxy) };
+      if (matched.r.auth === 'psy') ctx.psy = authPsychologist(req);
+      if (matched.r.auth === 'device') ctx.device = authDevice(req);
+      ctx.body = req.method === 'POST' ? await readJson(req) : {};
+
+      const result = await matched.r.handler(ctx);
+      if (result === undefined) {
+        status = 204;
+        res.writeHead(204);
+        res.end();
+      } else {
+        status = result.status;
+        sendJson(res, result.status, result.body);
+      }
+    } catch (e) {
+      if (e instanceof HttpError) {
+        status = e.status;
+        sendJson(res, e.status, { error: e.message, ...(e.code ? { code: e.code } : {}) });
+      } else {
+        console.error('Erro inesperado:', e);
+        status = 500;
+        if (!res.headersSent) sendJson(res, 500, { error: 'Erro interno do servidor.' });
+      }
+    } finally {
+      if (!cfg.silent) console.log(`${req.method} ${url?.pathname ?? req.url} ${status} ${Date.now() - started}ms`);
+    }
+  });
+
+  return {
+    server,
+    db,
+    cfg,
+    listen: (port = cfg.port, host = cfg.host) =>
+      new Promise((resolve) => server.listen(port, host, () => resolve(server.address().port))),
+    close: () =>
+      new Promise((resolve) => {
+        limiter.close();
+        server.close(() => {
+          db.close();
+          resolve();
+        });
+        server.closeAllConnections?.();
+      }),
+  };
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\auth.js ===
+import { createHash, createHmac, randomBytes, randomInt, scrypt, scryptSync, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
+
+const scryptAsync = promisify(scrypt);
+const b64u = (v) => Buffer.from(v).toString('base64url');
+
+/* ---------- Senhas (scrypt + salt) ---------- */
+export async function hashPassword(password) {
+  const salt = randomBytes(16);
+  const hash = await scryptAsync(password, salt, 64);
+  return `scrypt$${salt.toString('hex')}$${hash.toString('hex')}`;
+}
+
+export async function verifyPassword(password, stored) {
+  const [alg, saltHex, hashHex] = String(stored).split('$');
+  if (alg !== 'scrypt' || !saltHex || !hashHex) return false;
+  const expected = Buffer.from(hashHex, 'hex');
+  const actual = await scryptAsync(password, Buffer.from(saltHex, 'hex'), expected.length);
+  return timingSafeEqual(actual, expected);
+}
+
+// Usado para gastar o mesmo tempo quando o e-mail nÃ£o existe (evita descobrir e-mails pelo tempo de resposta).
+export const DUMMY_HASH = `scrypt$${'00'.repeat(16)}$${scryptSync('dummy', Buffer.alloc(16), 64).toString('hex')}`;
+
+/* ---------- Token do psicÃ³logo (JWT HS256) ---------- */
+export function signToken(secret, payload, ttlSec) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = b64u(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = b64u(JSON.stringify({ ...payload, iat: now, exp: now + ttlSec }));
+  const sig = createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url');
+  return `${header}.${body}.${sig}`;
+}
+
+export function verifyToken(secret, token) {
+  if (typeof token !== 'string') return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [header, body, sig] = parts;
+  const expected = createHmac('sha256', secret).update(`${header}.${body}`).digest();
+  const given = Buffer.from(sig, 'base64url');
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
+    if (!payload.exp || payload.exp < Math.floor(Date.now() / 1000)) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+/* ---------- Token do dispositivo do paciente ---------- */
+export const hashToken = (token) => createHash('sha256').update(token).digest('hex');
+export const newDeviceToken = () => 'dev_' + randomBytes(32).toString('base64url');
+
+/* ---------- CÃ³digo de vÃ­nculo (sem letras que se confundem: 0/O, 1/I/L) ---------- */
+const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export function generatePairCode() {
+  let code = '';
+  for (let i = 0; i < 8; i++) code += ALPHABET[randomInt(ALPHABET.length)];
+  return code;
+}
+export const normalizePairCode = (input) => String(input ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const formatPairCode = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\config.js ===
+import { randomBytes } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+
+export function loadConfig(overrides = {}) {
+  const env = process.env;
+  const dbPath = overrides.dbPath ?? env.DB_PATH ?? 'data/nao_clique.db';
+
+  let secret = overrides.secret ?? env.AUTH_SECRET;
+  if (!secret) {
+    if (env.NODE_ENV === 'production') throw new Error('Defina AUTH_SECRET em produÃ§Ã£o.');
+    if (dbPath === ':memory:') {
+      secret = randomBytes(32).toString('hex');
+    } else {
+      // Desenvolvimento: gera um segredo e guarda ao lado do banco, para os logins sobreviverem a reinÃ­cios.
+      const dir = dirname(dbPath);
+      mkdirSync(dir, { recursive: true });
+      const file = join(dir, 'auth-secret.txt');
+      if (existsSync(file)) secret = readFileSync(file, 'utf8').trim();
+      else {
+        secret = randomBytes(32).toString('hex');
+        writeFileSync(file, secret, { mode: 0o600 });
+      }
+    }
+  }
+
+  return {
+    port: Number(overrides.port ?? env.PORT ?? 3000),
+    host: overrides.host ?? env.HOST ?? '127.0.0.1',
+    dbPath,
+    secret,
+    corsOrigins:
+      overrides.corsOrigins ??
+      (env.CORS_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((s) => s.trim()).filter(Boolean),
+    allowRegistration: overrides.allowRegistration ?? env.ALLOW_REGISTRATION !== 'false',
+    trustProxy: overrides.trustProxy ?? env.TRUST_PROXY === 'true',
+    silent: overrides.silent ?? false,
+    defaultTz: overrides.defaultTz ?? env.DEFAULT_TZ ?? 'America/Sao_Paulo',
+    tokenTtlSec: 12 * 3600,
+    pairCodeTtlMs: 7 * 86400000,
+    offlineAlertMs: 24 * 3600000,
+  };
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\db.js ===
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+const SCHEMA = `
+CREATE TABLE IF NOT EXISTS psychologists (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  clinic TEXT,
+  password_hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS patients (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  psychologist_id INTEGER NOT NULL REFERENCES psychologists(id) ON DELETE CASCADE,
+  display_name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'invited' CHECK (status IN ('invited', 'active', 'revoked')),
+  pair_code_hash TEXT,
+  pair_code_expires INTEGER,
+  consent_at INTEGER,
+  revoked_at INTEGER,
+  last_seen_at INTEGER,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_patients_psy ON patients(psychologist_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_patients_code ON patients(pair_code_hash) WHERE pair_code_hash IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS devices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL UNIQUE,
+  name TEXT,
+  created_at INTEGER NOT NULL,
+  revoked_at INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+  device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE CASCADE,
+  ts INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  domain TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 1,
+  UNIQUE (device_id, ts, type, domain)
+);
+CREATE INDEX IF NOT EXISTS idx_events_patient_ts ON events(patient_id, ts);
+
+CREATE TABLE IF NOT EXISTS consent_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+  action TEXT NOT NULL CHECK (action IN ('granted', 'revoked')),
+  at INTEGER NOT NULL,
+  ip TEXT
+);
+`;
+
+export function openDb(path) {
+  if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
+  const db = new DatabaseSync(path);
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  db.exec(SCHEMA);
+  return db;
+}
+
+export function tx(db, fn) {
+  db.exec('BEGIN');
+  try {
+    const result = fn();
+    db.exec('COMMIT');
+    return result;
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
+  }
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\http.js ===
+export class HttpError extends Error {
+  constructor(status, message, code) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export async function readJson(req, limit = 1_000_000) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) throw new HttpError(413, 'Corpo da requisiÃ§Ã£o grande demais.');
+    chunks.push(chunk);
+  }
+  if (!size) return {};
+  try {
+    const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
+    return parsed;
+  } catch {
+    throw new HttpError(400, 'JSON invÃ¡lido.');
+  }
+}
+
+export function sendJson(res, status, body) {
+  const data = JSON.stringify(body);
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': Buffer.byteLength(data),
+  });
+  res.end(data);
+}
+
+export function setSecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+}
+
+export function applyCors(req, res, allowedOrigins) {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+  res.setHeader('Vary', 'Origin');
+}
+
+export function clientIp(req, trustProxy) {
+  if (trustProxy) {
+    const forwarded = req.headers['x-forwarded-for'];
+    if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim();
+  }
+  return req.socket.remoteAddress ?? 'desconhecido';
+}
+
+export function bearerToken(req) {
+  const header = req.headers.authorization;
+  if (typeof header !== 'string') return null;
+  const [scheme, token] = header.split(' ');
+  return scheme === 'Bearer' && token ? token : null;
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\rateLimit.js ===
+// Limitador simples em memÃ³ria (suficiente para uma instÃ¢ncia sÃ³).
+export class RateLimiter {
+  constructor() {
+    this.hits = new Map();
+    this.timer = setInterval(() => {
+      const now = Date.now();
+      for (const [key, v] of this.hits) if (v.resetAt <= now) this.hits.delete(key);
+    }, 60_000);
+    this.timer.unref();
+  }
+  /** Registra uma tentativa. Retorna false se passou do limite. */
+  hit(key, max, windowMs) {
+    const now = Date.now();
+    let entry = this.hits.get(key);
+    if (!entry || entry.resetAt <= now) {
+      entry = { count: 0, resetAt: now + windowMs };
+      this.hits.set(key, entry);
+    }
+    entry.count += 1;
+    return entry.count <= max;
+  }
+  /** SÃ³ consulta, sem contar. */
+  blocked(key, max) {
+    const entry = this.hits.get(key);
+    return !!entry && entry.resetAt > Date.now() && entry.count >= max;
+  }
+  reset(key) {
+    this.hits.delete(key);
+  }
+  close() {
+    clearInterval(this.timer);
+  }
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\report.js ===
+const DAY = 86400000;
+const TYPES = ['site_blocked', 'image_blocked', 'search_blocked'];
+
+export function isValidDay(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(s + 'T00:00:00Z');
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+export function isValidTz(tz) {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function addDays(day, n) {
+  const d = new Date(day + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+export const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / DAY);
+
+const dayFormatter = (tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+export const todayKey = (tz, now = Date.now()) => dayFormatter(tz).format(now);
+
+const emptyTotals = () => ({ site_blocked: 0, image_blocked: 0, search_blocked: 0 });
+const withSums = (t) => ({ ...t, intentional: t.site_blocked + t.search_blocked, all: t.site_blocked + t.image_blocked + t.search_blocked });
+
+/**
+ * Monta o relatÃ³rio do paciente.
+ * "intentional" = tentativas de abrir site + pesquisas bloqueadas (aÃ§Ã£o do paciente).
+ * Imagens bloqueadas sÃ£o passivas (apareceram numa pÃ¡gina), entÃ£o ficam separadas.
+ */
+export function buildReport({ patient, rows, from, to, prevFrom, prevTo, tz, lastIntentionalTs, lastEvent = null, now = Date.now() }) {
+  const dayF = dayFormatter(tz);
+  const hourF = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' });
+
+  const byDay = new Map();
+  for (let d = from; d <= to; d = addDays(d, 1)) byDay.set(d, { date: d, ...emptyTotals() });
+
+  const totals = emptyTotals();
+  const previous = emptyTotals();
+  const byHour = Array(24).fill(0);
+  const byHourIntentional = Array(24).fill(0); // sÃ³ sites + pesquisas (aÃ§Ã£o do paciente)
+  const domains = new Map();
+
+  for (const r of rows) {
+    if (!TYPES.includes(r.type)) continue;
+    const day = dayF.format(r.ts);
+    if (day >= from && day <= to) {
+      totals[r.type] += r.count;
+      byDay.get(day)[r.type] += r.count;
+      const hour = parseInt(hourF.format(r.ts), 10) % 24;
+      byHour[hour] += r.count;
+      if (r.type !== 'image_blocked') byHourIntentional[hour] += r.count;
+      const entry = domains.get(r.domain) ?? { domain: r.domain, total: 0, ...emptyTotals() };
+      entry.total += r.count;
+      entry[r.type] += r.count;
+      domains.set(r.domain, entry);
+    } else if (day >= prevFrom && day <= prevTo) {
+      previous[r.type] += r.count;
+    }
+  }
+
+  // Dias seguidos sem tentativa intencional (site ou pesquisa). Sem nenhuma, conta desde o consentimento.
+  const refTs = lastIntentionalTs ?? patient.consentAt ?? null;
+  const cleanStreak = refTs
+    ? { days: Math.max(0, daysBetween(dayF.format(refTs), todayKey(tz, now))), since: dayF.format(refTs), basedOn: lastIntentionalTs ? 'ultima_tentativa' : 'consentimento' }
+    : null;
+
+  return {
+    patient,
+    range: { from, to, tz, days: byDay.size },
+    totals: withSums(totals),
+    previous: { from: prevFrom, to: prevTo, totals: withSums(previous) },
+    byDay: [...byDay.values()],
+    byHour,
+    byHourIntentional,
+    distinctDomains: domains.size,
+    daysWithRecords: [...byDay.values()].filter((d) => d.site_blocked + d.image_blocked + d.search_blocked > 0).length,
+    lastEvent,
+    topDomains: [...domains.values()].sort((a, b) => b.total - a.total).slice(0, 10),
+    cleanStreak,
+  };
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\src\server.js ===
+import { createApp } from './app.js';
+
+const app = createApp();
+const port = await app.listen();
+console.log(`Servidor NÃ£o Clique rodando em http://${app.cfg.host}:${port}`);
+console.log(`Banco de dados: ${app.cfg.dbPath}`);
+if (app.cfg.allowRegistration) console.log('Cadastro de psicÃ³logos: ABERTO (depois de criar sua conta, use ALLOW_REGISTRATION=false).');
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, async () => {
+    await app.close();
+    process.exit(0);
+  });
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\test\api.test.mjs ===
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../src/app.js';
+
+async function startApp(extra = {}) {
+  const app = createApp({ dbPath: ':memory:', secret: 'segredo-de-teste', silent: true, ...extra });
+  const port = await app.listen(0, '127.0.0.1');
+  const base = `http://127.0.0.1:${port}`;
+  const api = async (method, path, body, token) => {
+    const res = await fetch(base + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const raw = await res.text();
+    return { status: res.status, body: raw ? JSON.parse(raw) : null };
+  };
+  return { app, api };
+}
+
+async function setup() {
+  const ctx = await startApp();
+  const reg = await ctx.api('POST', '/api/auth/register', { name: 'Dra. Ana', email: 'ana@clinica.com', password: 'senha-bem-longa-1', clinic: 'ClÃ­nica Mente' });
+  assert.equal(reg.status, 201);
+  const token = reg.body.token;
+  const created = await ctx.api('POST', '/api/patients', { displayName: 'Paciente A' }, token);
+  assert.equal(created.status, 201);
+  return { ...ctx, token, patientId: created.body.patient.id, pairCode: created.body.pairCode };
+}
+
+async function pair(ctx) {
+  const r = await ctx.api('POST', '/api/pair', { code: ctx.pairCode, consent: true, deviceName: 'PC da casa' });
+  assert.equal(r.status, 200);
+  return r.body.deviceToken;
+}
+
+test('cadastro e login do psicÃ³logo', async () => {
+  const { app, api } = await startApp();
+  try {
+    assert.equal((await api('POST', '/api/auth/register', { name: 'A', email: 'x@y.com', password: 'senha-bem-longa-1' })).status, 400); // nome curto
+    assert.equal((await api('POST', '/api/auth/register', { name: 'Ana', email: 'ruim', password: 'senha-bem-longa-1' })).status, 400);
+    assert.equal((await api('POST', '/api/auth/register', { name: 'Ana', email: 'ana@x.com', password: 'curta' })).status, 400);
+    const ok = await api('POST', '/api/auth/register', { name: 'Ana', email: 'Ana@X.com', password: 'senha-bem-longa-1' });
+    assert.equal(ok.status, 201);
+    assert.equal((await api('POST', '/api/auth/register', { name: 'Ana', email: 'ana@x.com', password: 'senha-bem-longa-1' })).status, 409);
+
+    assert.equal((await api('POST', '/api/auth/login', { email: 'ana@x.com', password: 'errada-errada' })).status, 401);
+    const login = await api('POST', '/api/auth/login', { email: 'ana@x.com', password: 'senha-bem-longa-1' });
+    assert.equal(login.status, 200);
+    assert.equal((await api('GET', '/api/me')).status, 401);
+    const me = await api('GET', '/api/me', undefined, login.body.token);
+    assert.equal(me.body.psychologist.email, 'ana@x.com');
+    assert.equal((await api('GET', '/api/me', undefined, login.body.token + 'x')).status, 401);
+  } finally { await app.close(); }
+});
+
+test('cadastro pode ser desativado', async () => {
+  const { app, api } = await startApp({ allowRegistration: false });
+  try {
+    assert.equal((await api('POST', '/api/auth/register', { name: 'Ana', email: 'ana@x.com', password: 'senha-bem-longa-1' })).status, 403);
+  } finally { await app.close(); }
+});
+
+test('login bloqueia depois de muitas tentativas erradas', async () => {
+  const { app, api } = await startApp();
+  try {
+    await api('POST', '/api/auth/register', { name: 'Ana', email: 'ana@x.com', password: 'senha-bem-longa-1' });
+    for (let i = 0; i < 8; i++) assert.equal((await api('POST', '/api/auth/login', { email: 'ana@x.com', password: 'errada-errada' })).status, 401);
+    assert.equal((await api('POST', '/api/auth/login', { email: 'ana@x.com', password: 'senha-bem-longa-1' })).status, 429);
+  } finally { await app.close(); }
+});
+
+test('vÃ­nculo: cÃ³digo invÃ¡lido, sem consentimento, uso Ãºnico', async () => {
+  const ctx = await setup();
+  try {
+    assert.equal((await ctx.api('POST', '/api/pair', { code: 'AAAA-BBBB', consent: true })).status, 400);
+    assert.equal((await ctx.api('POST', '/api/pair', { code: ctx.pairCode, consent: false })).status, 400);
+    assert.equal((await ctx.api('POST', '/api/pair', { code: ctx.pairCode })).status, 400);
+    const deviceToken = await pair(ctx);
+    assert.match(deviceToken, /^dev_/);
+    // o mesmo cÃ³digo nÃ£o funciona duas vezes
+    assert.equal((await ctx.api('POST', '/api/pair', { code: ctx.pairCode, consent: true })).status, 400);
+    const detail = await ctx.api('GET', `/api/patients/${ctx.patientId}`, undefined, ctx.token);
+    assert.equal(detail.body.patient.status, 'active');
+    assert.equal(detail.body.consents[0].action, 'granted');
+    const me = await ctx.api('GET', '/api/device/me', undefined, deviceToken);
+    assert.equal(me.body.psychologist.name, 'Dra. Ana');
+  } finally { await ctx.app.close(); }
+});
+
+test('cÃ³digo aceita minÃºsculas e sem hÃ­fen', async () => {
+  const ctx = await setup();
+  try {
+    const r = await ctx.api('POST', '/api/pair', { code: ctx.pairCode.replace('-', '').toLowerCase(), consent: true });
+    assert.equal(r.status, 200);
+  } finally { await ctx.app.close(); }
+});
+
+test('cÃ³digo expirado Ã© recusado', async () => {
+  const ctx = await setup();
+  try {
+    ctx.app.db.prepare('UPDATE patients SET pair_code_expires = ? WHERE id = ?').run(Date.now() - 1000, ctx.patientId);
+    assert.equal((await ctx.api('POST', '/api/pair', { code: ctx.pairCode, consent: true })).status, 400);
+    const novo = await ctx.api('POST', `/api/patients/${ctx.patientId}/pair-code`, {}, ctx.token);
+    assert.equal(novo.status, 200);
+    assert.equal((await ctx.api('POST', '/api/pair', { code: novo.body.pairCode, consent: true })).status, 200);
+  } finally { await ctx.app.close(); }
+});
+
+test('tentativas erradas de cÃ³digo sÃ£o limitadas', async () => {
+  const ctx = await setup();
+  try {
+    for (let i = 0; i < 10; i++) assert.equal((await ctx.api('POST', '/api/pair', { code: 'ZZZZ-ZZZZ', consent: true })).status, 400);
+    assert.equal((await ctx.api('POST', '/api/pair', { code: ctx.pairCode, consent: true })).status, 429);
+  } finally { await ctx.app.close(); }
+});
+
+test('eventos: envio, idempotÃªncia, atualizaÃ§Ã£o de contagem e rejeiÃ§Ãµes', async () => {
+  const ctx = await setup();
+  try {
+    const dev = await pair(ctx);
+    const now = Date.now();
+    const events = [
+      { t: now - 3600_000, type: 'site_blocked', domain: 'xvideos.com', count: 1 },
+      { t: now - 3000_000, type: 'image_blocked', domain: 'google.com', count: 5 },
+      { t: now - 2000_000, type: 'search_blocked', domain: 'google.com', count: 1 },
+    ];
+    const first = await ctx.api('POST', '/api/events', { events }, dev);
+    assert.deepEqual(first.body, { accepted: 3, rejected: 0 });
+    await ctx.api('POST', '/api/events', { events }, dev); // reenvio nÃ£o duplica
+    const upd = await ctx.api('POST', '/api/events', { events: [{ ...events[1], count: 9 }] }, dev); // contagem cresceu
+    assert.equal(upd.body.accepted, 1);
+
+    const bad = await ctx.api('POST', '/api/events', {
+      events: [
+        { t: now, type: 'virus', domain: 'a.com', count: 1 },
+        { t: 'ontem', type: 'site_blocked', domain: 'a.com', count: 1 },
+        { t: now, type: 'site_blocked', domain: 'http://a.com/caminho?q=segredo', count: 1 },
+        { t: now - 90 * 86400000, type: 'site_blocked', domain: 'a.com', count: 1 },
+        { t: now, type: 'site_blocked', domain: 'a.com', count: -3 },
+      ],
+    }, dev);
+    assert.deepEqual(bad.body, { accepted: 0, rejected: 5 });
+    assert.equal((await ctx.api('POST', '/api/events', { events: [] }, dev)).status, 400);
+    assert.equal((await ctx.api('POST', '/api/events', { events }, 'dev_falso')).status, 401);
+    assert.equal((await ctx.api('POST', '/api/events', { events })).status, 401);
+
+    const list = await ctx.api('GET', `/api/patients/${ctx.patientId}/events`, undefined, ctx.token);
+    assert.equal(list.body.events.length, 3);
+    assert.equal(list.body.events.find((e) => e.type === 'image_blocked').count, 9);
+  } finally { await ctx.app.close(); }
+});
+
+test('relatÃ³rio: totais, dias, horas, domÃ­nios e sequÃªncia limpa', async () => {
+  const ctx = await setup();
+  try {
+    const dev = await pair(ctx);
+    const now = Date.now();
+    const H = 3600_000;
+    await ctx.api('POST', '/api/events', {
+      events: [
+        { t: now - 2 * H, type: 'site_blocked', domain: 'xvideos.com', count: 1 },
+        { t: now - 3 * H, type: 'site_blocked', domain: 'xvideos.com', count: 1 },
+        { t: now - 4 * H, type: 'search_blocked', domain: 'google.com', count: 1 },
+        { t: now - 5 * H, type: 'image_blocked', domain: 'google.com', count: 12 },
+        { t: now - 10 * 86400000, type: 'site_blocked', domain: 'xnxx.com', count: 1 },
+      ],
+    }, dev);
+    const r = await ctx.api('GET', `/api/patients/${ctx.patientId}/report`, undefined, ctx.token);
+    assert.equal(r.status, 200);
+    const rep = r.body;
+    assert.equal(rep.range.days, 30);
+    assert.equal(rep.byDay.length, 30);
+    assert.equal(rep.totals.site_blocked, 3);
+    assert.equal(rep.totals.search_blocked, 1);
+    assert.equal(rep.totals.image_blocked, 12);
+    assert.equal(rep.totals.intentional, 4);
+    assert.equal(rep.totals.all, 16);
+    assert.equal(rep.byDay.reduce((n, d) => n + d.site_blocked + d.search_blocked + d.image_blocked, 0), 16);
+    assert.equal(rep.byHour.reduce((a, b) => a + b, 0), 16);
+    assert.equal(rep.topDomains[0].domain, 'google.com');
+    assert.equal(rep.topDomains[0].total, 13);
+    assert.equal(rep.cleanStreak.basedOn, 'ultima_tentativa');
+    assert.ok(rep.cleanStreak.days <= 1);
+    assert.equal(rep.previous.totals.all, 0);
+    assert.equal(rep.byHourIntentional.reduce((a, b) => a + b, 0), 4);
+    assert.equal(rep.distinctDomains, rep.topDomains.length);
+    assert.ok(rep.daysWithRecords >= 1 && rep.daysWithRecords <= 30);
+    assert.ok(rep.lastEvent && typeof rep.lastEvent.domain === 'string');
+
+    // perÃ­odo anterior
+    const anterior = await ctx.api('GET', `/api/patients/${ctx.patientId}/report?from=${rep.range.from}&to=${rep.range.to}&tz=UTC`, undefined, ctx.token);
+    assert.equal(anterior.status, 200);
+
+    // validaÃ§Ãµes
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}/report?from=2026-13-40`, undefined, ctx.token)).status, 400);
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}/report?tz=Marte/Olimpo`, undefined, ctx.token)).status, 400);
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}/report?from=2020-01-01&to=2026-01-01`, undefined, ctx.token)).status, 400);
+  } finally { await ctx.app.close(); }
+});
+
+test('um psicÃ³logo nÃ£o enxerga pacientes de outro', async () => {
+  const ctx = await setup();
+  try {
+    const other = await ctx.api('POST', '/api/auth/register', { name: 'Dr. Bruno', email: 'bruno@clinica.com', password: 'senha-bem-longa-2' });
+    const t2 = other.body.token;
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}`, undefined, t2)).status, 404);
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}/report`, undefined, t2)).status, 404);
+    assert.equal((await ctx.api('GET', `/api/patients/${ctx.patientId}/events`, undefined, t2)).status, 404);
+    assert.equal((await ctx.api('POST', `/api/patients/${ctx.patientId}/pair-code`, {}, t2)).status, 404);
+    assert.equal((await ctx.api('DELETE', `/api/patients/${ctx.patientId}`, undefined, t2)).status, 404);
+    assert.deepEqual((await ctx.api('GET', '/api/patients', undefined, t2)).body.patients, []);
+    assert.equal((await ctx.api('GET', '/api/patients', undefined, ctx.token)).body.patients.length, 1);
+    // token de dispositivo nÃ£o abre rotas de psicÃ³logo
+    const dev = await pair(ctx);
+    assert.equal((await ctx.api('GET', '/api/patients', undefined, dev)).status, 401);
+  } finally { await ctx.app.close(); }
+});
+
+test('paciente encerra o vÃ­nculo e o psicÃ³logo pode convidar de novo', async () => {
+  const ctx = await setup();
+  try {
+    const dev = await pair(ctx);
+    const unlink = await ctx.api('POST', '/api/unlink', {}, dev);
+    assert.equal(unlink.status, 200);
+    const after = await ctx.api('POST', '/api/events', { events: [{ t: Date.now(), type: 'site_blocked', domain: 'a.com', count: 1 }] }, dev);
+    assert.equal(after.status, 403);
+    assert.equal(after.body.code, 'vinculo_encerrado');
+    const detail = await ctx.api('GET', `/api/patients/${ctx.patientId}`, undefined, ctx.token);
+    assert.equal(detail.body.patient.status, 'revoked');
+    assert.ok(detail.body.consents.some((c) => c.action === 'revoked'));
+
+    const novo = await ctx.api('POST', `/api/patients/${ctx.patientId}/pair-code`, {}, ctx.token);
+    assert.equal(novo.status, 200);
+    const repair = await ctx.api('POST', '/api/pair', { code: novo.body.pairCode, consent: true });
+    assert.equal(repair.status, 200);
+    // o token antigo continua invÃ¡lido (vÃ­nculo encerrado)
+    const antigo = await ctx.api('GET', '/api/device/me', undefined, dev);
+    assert.equal(antigo.status, 403);
+    assert.equal(antigo.body.code, 'vinculo_encerrado');
+  } finally { await ctx.app.close(); }
+});
+
+test('apagar paciente remove todos os dados e invalida o dispositivo', async () => {
+  const ctx = await setup();
+  try {
+    const dev = await pair(ctx);
+    await ctx.api('POST', '/api/events', { events: [{ t: Date.now() - 1000, type: 'site_blocked', domain: 'a.com', count: 1 }] }, dev);
+    assert.equal((await ctx.api('DELETE', `/api/patients/${ctx.patientId}`, undefined, ctx.token)).status, 204);
+    for (const table of ['patients', 'devices', 'events', 'consent_log'])
+      assert.equal(ctx.app.db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n, 0, table);
+    assert.equal((await ctx.api('GET', '/api/device/me', undefined, dev)).status, 401);
+  } finally { await ctx.app.close(); }
+});
+
+test('lista de pacientes: resumo de 7 dias e alerta de sem sinal', async () => {
+  const ctx = await setup();
+  try {
+    const dev = await pair(ctx);
+    await ctx.api('POST', '/api/events', { events: [{ t: Date.now() - 1000, type: 'site_blocked', domain: 'a.com', count: 2 }] }, dev);
+    let list = await ctx.api('GET', '/api/patients', undefined, ctx.token);
+    assert.equal(list.body.patients[0].last7days.site_blocked, 2);
+    assert.equal(list.body.patients[0].noSignal, false);
+    ctx.app.db.prepare('UPDATE patients SET last_seen_at = ? WHERE id = ?').run(Date.now() - 48 * 3600_000, ctx.patientId);
+    list = await ctx.api('GET', '/api/patients', undefined, ctx.token);
+    assert.equal(list.body.patients[0].noSignal, true);
+    await ctx.api('POST', '/api/heartbeat', {}, dev);
+    list = await ctx.api('GET', '/api/patients', undefined, ctx.token);
+    assert.equal(list.body.patients[0].noSignal, false);
+  } finally { await ctx.app.close(); }
+});
+
+test('seguranÃ§a bÃ¡sica: CORS sÃ³ para origens permitidas, JSON invÃ¡lido e rota inexistente', async () => {
+  const { app, api } = await startApp({ corsOrigins: ['http://localhost:5173'] });
+  try {
+    const base = `http://127.0.0.1:${app.server.address().port}`;
+    const ok = await fetch(base + '/health', { headers: { Origin: 'http://localhost:5173' } });
+    assert.equal(ok.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+    const no = await fetch(base + '/health', { headers: { Origin: 'http://malicioso.com' } });
+    assert.equal(no.headers.get('access-control-allow-origin'), null);
+    assert.equal(ok.headers.get('x-content-type-options'), 'nosniff');
+    const bad = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{nao-e-json' });
+    assert.equal(bad.status, 400);
+    assert.equal((await api('GET', '/api/nao-existe')).status, 404);
+  } finally { await app.close(); }
+});
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\package.json ===
+{
+  "name": "nao-clique-servidor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "seed": "node scripts/seed-demo.mjs"
+  }
+}
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\servidor\servidor\README.md ===
+# NÃ£o Clique â€” servidor (passo 2)
+
+API que recebe os eventos das extensÃµes, guarda tudo e entrega os relatÃ³rios ao psicÃ³logo.
+**Sem dependÃªncias para instalar**: usa sÃ³ o que jÃ¡ vem no Node.js.
+
+## Requisito
+Node.js **22.13 ou mais novo** (confira com `node -v`; baixe em nodejs.org se for mais antigo).
+
+## Rodar
+```bash
+npm start          # sobe em http://127.0.0.1:3000
+npm test           # roda os 14 testes automÃ¡ticos
+npm run seed       # (com o servidor ligado) cria psicÃ³logo e paciente de demonstraÃ§Ã£o com 30 dias de dados
+```
+O banco fica em `data/nao_clique.db` (SQLite). Para configurar, copie `.env.example` para `.env`.
+
+## Como o vÃ­nculo funciona
+1. O psicÃ³logo cria o paciente (`POST /api/patients`) e recebe um **cÃ³digo** (ex.: `K7QM-4WXP`), vÃ¡lido por 7 dias e de uso Ãºnico.
+2. O paciente digita o cÃ³digo na extensÃ£o e **aceita o compartilhamento** (`POST /api/pair`). A extensÃ£o recebe um token do dispositivo.
+3. A extensÃ£o envia os eventos (`POST /api/events`) e um sinal de vida (`POST /api/heartbeat`).
+4. O paciente pode encerrar o vÃ­nculo quando quiser (`POST /api/unlink`). O psicÃ³logo pode gerar um novo convite.
+
+## Endpoints
+Todos em JSON. Rotas do psicÃ³logo usam `Authorization: Bearer <token do login>`; rotas da extensÃ£o usam o token do dispositivo.
+
+| MÃ©todo e rota | Quem | O que faz |
+|---|---|---|
+| `POST /api/auth/register` | psicÃ³logo | Cria conta (`name`, `email`, `password` â‰¥ 10 caracteres, `clinic` opcional) |
+| `POST /api/auth/login` | psicÃ³logo | Login, devolve `token` (vale 12 h) |
+| `GET /api/me` | psicÃ³logo | Dados do psicÃ³logo logado |
+| `POST /api/patients` | psicÃ³logo | Cria paciente (`displayName`) e devolve o `pairCode` (aparece sÃ³ uma vez) |
+| `GET /api/patients` | psicÃ³logo | Lista pacientes com resumo dos Ãºltimos 7 dias e alerta `noSignal` |
+| `GET /api/patients/:id` | psicÃ³logo | Detalhes e histÃ³rico de consentimento |
+| `POST /api/patients/:id/pair-code` | psicÃ³logo | Novo cÃ³digo (paciente nÃ£o vinculado ou que encerrou) |
+| `DELETE /api/patients/:id` | psicÃ³logo | Apaga o paciente e todos os dados dele |
+| `GET /api/patients/:id/events` | psicÃ³logo | Eventos brutos (`limit`, `before`) |
+| `GET /api/patients/:id/report` | psicÃ³logo | RelatÃ³rio (`from`, `to` em AAAA-MM-DD, `tz`; padrÃ£o: 30 dias) |
+| `POST /api/pair` | extensÃ£o | Vincula com `code` + `consent: true` |
+| `GET /api/device/me` | extensÃ£o | Confere se o vÃ­nculo estÃ¡ ativo |
+| `POST /api/events` | extensÃ£o | Envia atÃ© 500 eventos `{t, type, domain, count}` |
+| `POST /api/heartbeat` | extensÃ£o | Sinal de vida |
+| `POST /api/unlink` | extensÃ£o | Paciente encerra o vÃ­nculo |
+
+Quando o vÃ­nculo acaba, as rotas da extensÃ£o respondem `403` com `code: "vinculo_encerrado"`.
+
+### O que o relatÃ³rio traz
+Totais por tipo (`site_blocked`, `image_blocked`, `search_blocked`), `intentional` (sites + pesquisas, ou seja, aÃ§Ã£o do paciente), comparaÃ§Ã£o com o perÃ­odo anterior de mesmo tamanho, sÃ©rie por dia, distribuiÃ§Ã£o por hora, top 10 domÃ­nios e dias seguidos sem tentativa (`cleanStreak`).
+
+## Privacidade e seguranÃ§a (o que jÃ¡ estÃ¡ feito)
+- SÃ³ chegam data/hora, tipo, domÃ­nio e contagem. Nunca URL completa, texto pesquisado ou imagem; o servidor recusa domÃ­nio com caminho ou parÃ¢metros.
+- Senhas com scrypt; tokens de dispositivo guardados sÃ³ como hash; cÃ³digo de vÃ­nculo guardado como hash.
+- Limite de tentativas no login e no cÃ³digo de vÃ­nculo; cada psicÃ³logo sÃ³ acessa os prÃ³prios pacientes.
+- Consentimento e revogaÃ§Ã£o registrados com data. O psicÃ³logo vÃª quando o paciente encerrou o vÃ­nculo.
+- Apagar paciente remove tudo (eliminaÃ§Ã£o de dados da LGPD).
+
+## Antes de ir para produÃ§Ã£o
+HTTPS obrigatÃ³rio (atrÃ¡s de nginx/Caddy ou hospedagem com TLS), `AUTH_SECRET` definido, `ALLOW_REGISTRATION=false` depois do primeiro cadastro, banco PostgreSQL gerenciado com backup, polÃ­tica de retenÃ§Ã£o dos dados e revisÃ£o jurÃ­dica da LGPD.
+=== C:\Users\gc210\Downloads\projeto_integrador-main\projeto_integrador-main\README.md ===
+# NÃ£o Clique
+
+Projeto Integrador. O NÃ£o Clique Ã© um apoio ao acompanhamento psicolÃ³gico, formado por duas partes:
+
+- **`nao_clique/`**: a extensÃ£o de navegador (Chrome) que bloqueia sites, anÃºncios e imagens adultas no computador do paciente.
+- **`servidor/`**: o servidor e o painel do psicÃ³logo, onde ficam os pacientes, o consentimento e os registros enviados pela extensÃ£o.
+
+> Nenhum registro Ã© compartilhado com o profissional antes da confirmaÃ§Ã£o do consentimento pelo paciente.
+
+## PrÃ©-requisitos
+
+- [Node.js](https://nodejs.org) (versÃ£o LTS) com npm
+- Google Chrome
+- Git
+
+Para conferir se o Node estÃ¡ instalado:
+
+```bash
+node -v
+```
+
+## 1. ExtensÃ£o (`nao_clique`)
+
+Dentro da pasta da extensÃ£o, instale as dependÃªncias e gere o build:
+
+```bash
+cd nao_clique
+npm install
+npm run build
+```
+
+### Adicionar a extensÃ£o no Chrome
+
+1. Abra `chrome://extensions`.
+2. Ative o **Modo do desenvolvedor** (canto superior direito).
+3. Clique em **Carregar sem compactaÃ§Ã£o**.
+4. Selecione a pasta gerada pelo build: `nao_clique/dist`.
+5. A extensÃ£o **NÃ£o Clique** aparece na lista. Deixe-a ativada e, se quiser, fixe o Ã­cone na barra de ferramentas.
+
+> Se vocÃª alterar o cÃ³digo e rodar `npm run build` de novo, volte em `chrome://extensions` e clique no Ã­cone de atualizar (â†») da extensÃ£o.
+
+## 2. Servidor (`servidor`)
+
+Em outro terminal, dentro da pasta do servidor:
+
+```bash
+cd servidor
+node -v
+npm test
+npm start
+```
+
+Se for a primeira vez e a pasta ainda nÃ£o tiver as dependÃªncias, rode `npm install` antes de `npm test`.
+
+O painel abre em **http://127.0.0.1:3000**.
+
+## Como usar
+
+1. Acesse http://127.0.0.1:3000 e clique em **Criar conta** (a senha precisa ter no mÃ­nimo 10 caracteres). Depois, entre com seu e-mail e senha.
+2. Em **Pacientes**, clique em **+ Cadastrar paciente**. O sistema gera um **cÃ³digo de vÃ­nculo**. Ele aparece sÃ³ uma vez, vale por tempo limitado e sÃ³ funciona uma vez.
+3. No Chrome do paciente, com a extensÃ£o instalada, clique no Ã­cone da extensÃ£o, digite o cÃ³digo, aceite o compartilhamento e clique em **Vincular**.
+4. Depois do vÃ­nculo e do consentimento, os registros aparecem no painel do paciente (visÃ£o geral, histÃ³rico de tentativas, bloqueios e relatÃ³rio).
+
+## Ordem para rodar tudo
+
+| Ordem | Pasta | Comandos |
+|---|---|---|
+| 1 | `nao_clique` | `npm install` e `npm run build` |
+| 2 | `servidor` | `node -v`, `npm test` e `npm start` |
+
+Depois, carregue a extensÃ£o no Chrome (passo "Adicionar a extensÃ£o no Chrome") e abra http://127.0.0.1:3000.
+
+## Estrutura
+
+```
+projeto_integrador/
+â”œâ”€â”€ nao_clique/   # extensÃ£o do Chrome
+â””â”€â”€ servidor/     # servidor e painel do psicÃ³logo
+```
+
+## ObservaÃ§Ãµes
+
+- O projeto lida com dados de acompanhamento de pacientes. NÃ£o publique bancos de dados, arquivos `.env` nem chaves no repositÃ³rio.
+- O logo do painel (`assets/logo.svg`) precisa estar na pasta pÃºblica do servidor.

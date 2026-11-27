@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="11" fill="#6B3FA0" />
+  <path d="M20 12L28 15.5V21.5C28 26.8 24.6 31.6 20 33C15.4 31.6 12 26.8 12 21.5V15.5L20 12Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M16.5 22.2L19 24.7L24 19.7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="48" y="29" fill="#24202C" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.02em">Não Clique</text>
+</svg>

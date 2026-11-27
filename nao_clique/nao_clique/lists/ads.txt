@@ -1,0 +1,6 @@
+# Exemplo mínimo. Em produção use EasyList/Peter Lowe's ad servers em formato de domínios/hosts.
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+adservice.google.com
+adnxs.com

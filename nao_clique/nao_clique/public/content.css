@@ -1,0 +1,22 @@
+/* Toda imagem fica borrada até ser classificada. */
+img:not([data-gd-ok]) {
+  filter: blur(24px) !important;
+}
+/* Imagem classificada como imprópria (vem depois para vencer a regra acima). */
+img[data-gd-block] {
+  filter: blur(48px) brightness(0.35) !important;
+  pointer-events: none !important;
+}
+
+.nc-img-pending {
+  filter: blur(14px) !important;
+  transition: filter 0.15s ease !important;
+}
+
+.nc-img-blocked {
+  filter: blur(32px) brightness(0.35) !important;
+  opacity: 0.12 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transition: filter 0.12s ease, opacity 0.12s ease !important;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "guardiao-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rules": "node scripts/generate-rules.mjs",
+    "build": "node scripts/generate-rules.mjs && node build.mjs"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0",
+    "nsfwjs": "^4.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
