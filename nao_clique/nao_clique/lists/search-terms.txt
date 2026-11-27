@@ -1,0 +1,53 @@
+# Pesquisas bloqueadas. Uma regra por linha.
+#   palavra*   = qualquer terminação (porn* pega porno, pornô, pornografia)
+#   a|b        = A ou B
+#   x+y        = a pesquisa precisa ter X e Y (qualquer ordem)
+# Acentos e maiúsculas são ignorados. Lista inicial: ajuste com o psicólogo.
+
+# --- Pornografia em geral ---
+porn*
+xxx
+nsfw
+nudes
+nude*
+hentai
+onlyfans
+pornhub
+xvideos
+xnxx
+xhamster
+redtube
+chaturbate
+camgirl*
+cam girl*
+sexcam*
+
+# --- Termos explícitos (português) ---
+putaria
+suruba*
+orgia*
+sexo explicito
+sexo oral
+sexo anal
+masturba*
+punheta*
+boquete*
+buceta*
+xereca*
+xoxota*
+siririca*
+gozada*
+sexo+video*|foto*|gratis|amador*|ao vivo|gostosa*
+
+# --- Pessoas + nudez (português) ---
+foto*|imagem|imagens|video*|mulher*|homem*|homens|gata*|novinha*|esposa*|menina*|menino*|adolescente*+nu|nua|nuas|nus|nuo|nuos|pelad*
+
+# --- Termos explícitos (inglês) ---
+blowjob*
+milf
+creampie*
+cumshot*
+hardcore
+anal+sex
+sex+video*|tape|cam|cams|chat
+naked+girl*|women|woman|men|man|boy*|teen*

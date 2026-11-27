@@ -1,0 +1,7 @@
+# Um domínio por linha (também aceita formato hosts: "0.0.0.0 dominio.com").
+# Exemplo mínimo. Em produção use uma lista mantida (ex.: StevenBlack porn-only).
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com

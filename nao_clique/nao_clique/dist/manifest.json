@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Não Clique",
+  "version": "0.1.0",
+  "description": "Bloqueia sites, anúncios e imagens adultas como apoio ao acompanhamento psicológico.",
+  "minimum_chrome_version": "116",
+  "permissions": ["declarativeNetRequest", "storage", "offscreen", "webNavigation", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "rules", "enabled": true, "path": "rules/rules.json" }]
+  },
+  "action": { "default_title": "Não Clique", "default_popup": "popup.html" },
+  "web_accessible_resources": [
+    { "resources": ["blocked.html", "blocked.css", "logo.svg"], "matches": ["<all_urls>"] }
+  ]
+}

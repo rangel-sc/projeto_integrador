@@ -1,0 +1,27 @@
+:root { --brand: #6b3fa0; --lilac: #efe8f8; --text: #24202c; --muted: #6f6b7a; --border: #e8e5ee; --ok: #2f7d55; --danger: #b3382f; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 340px; margin: 0; padding: 16px; font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: #fff; }
+.brand { background: var(--lilac); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+.brand img { display: block; width: 120px; height: auto; }
+.brand span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.status .ok { color: var(--ok); font-weight: 700; font-size: 16px; }
+p { margin: 4px 0 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.small { font-size: 12px; }
+.eyebrow { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 14px 0 4px; }
+.row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: 0; }
+.box { background: #f7f7f9; border-radius: 12px; padding: 12px; margin: 14px 0 4px; }
+.box.linked { background: #e9f6ee; }
+.box.linked strong { color: var(--ok); }
+label { display: block; font-size: 12px; font-weight: 600; margin: 12px 0 6px; }
+input[type=text] { width: 100%; font: inherit; letter-spacing: .12em; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #f7f7f9; }
+label.check { display: flex; gap: 8px; font-weight: 400; color: var(--muted); }
+label.check input { margin-top: 3px; flex: none; }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 6px 0; }
+button { width: 100%; font: inherit; font-weight: 600; padding: 10px 14px; border: 0; border-radius: 999px; cursor: pointer; }
+button.primary { background: var(--brand); color: #fff; }
+button.secondary { background: var(--lilac); color: var(--brand); }
+button.danger { background: #fbeceb; color: var(--danger); }
+button:disabled { background: #ece9f1; color: #8b8697; cursor: default; }

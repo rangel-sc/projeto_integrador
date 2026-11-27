@@ -1,0 +1,9 @@
+/* Toda imagem fica borrada até ser classificada. */
+img:not([data-gd-ok]) {
+  filter: blur(24px) !important;
+}
+/* Imagem classificada como imprópria (vem depois para vencer a regra acima). */
+img[data-gd-block] {
+  filter: blur(48px) brightness(0.35) !important;
+  pointer-events: none !important;
+}
