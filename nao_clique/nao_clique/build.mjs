@@ -18,7 +18,6 @@ if (!hasLocalModel) {
   if (found) {
     await cp(found, target, { recursive: true });
     hasLocalModel = true;
-    console.log(`Modelo local copiado de ${found}`);
   }
 }
 
@@ -102,4 +101,4 @@ for (const sz of [16, 32, 48, 128]) {
   await writeFile(`dist/icons/icon-${sz}.png`, renderIconPng(sz));
 }
 
-console.log(`Build concluído em ./dist (NSFWJS 4.4.0 · modelo local: ${hasLocalModel ? 'sim' : 'embutido'})`);
+console.log(`Build concluído em ./dist (modelo local: ${hasLocalModel ? 'sim' : 'embutido'})`);

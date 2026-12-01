@@ -2,7 +2,8 @@
 import { compileRules, matchesAny } from './search-matcher.js';
 import { apiFetch } from './api.js';
 
-const BLOCK_THRESHOLD = 0.42;
+const PORN_THRESHOLD = 0.65;
+const HENTAI_THRESHOLD = 0.65;
 const SITE_DEDUPE_MS = 5000;
 const IMAGE_AGGREGATE_MS = 60000;
 const MAX_EVENTS = 5000;
@@ -56,33 +57,51 @@ async function enforceOnOpenTabs(domainSet) {
 let rulesChain = Promise.resolve();
 function applyDynamicBlockRules(domains) {
   const run = rulesChain.then(async () => {
-    const existing = await chrome.declarativeNetRequest.getDynamicRules();
-    const removeRuleIds = existing.map((r) => r.id);
-    const clean = [...new Set((domains || []).map((d) => String(d).trim().toLowerCase()).filter(Boolean))];
-    const addRules = [];
-    let nextId = DYNAMIC_RULE_BASE_ID;
+    try {
+      const existing = await chrome.declarativeNetRequest.getDynamicRules();
+      const removeRuleIds = existing.map((r) => r.id);
+      const clean = [
+        ...new Set(
+          (domains || [])
+            .map((d) =>
+              String(d)
+                .trim()
+                .toLowerCase()
+                .replace(/^https?:\/\//, '')
+                .split('/')[0]
+                .split(':')[0]
+                .replace(/^www\./, '')
+            )
+            .filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d))
+        ),
+      ];
+      const addRules = [];
+      let nextId = DYNAMIC_RULE_BASE_ID;
 
-    if (clean.length > 0) {
-      addRules.push({
-        id: nextId++,
-        priority: 10,
-        action: { type: 'redirect', redirect: { extensionPath: '/blocked.html' } },
-        condition: { requestDomains: clean, resourceTypes: ['main_frame'] },
-      });
-      addRules.push({
-        id: nextId++,
-        priority: 9,
-        action: { type: 'block' },
-        condition: {
-          requestDomains: clean,
-          resourceTypes: ['sub_frame', 'image', 'media', 'script', 'stylesheet', 'font', 'xmlhttprequest', 'ping', 'other'],
-        },
-      });
+      if (clean.length > 0) {
+        addRules.push({
+          id: nextId++,
+          priority: 10,
+          action: { type: 'redirect', redirect: { extensionPath: '/blocked.html' } },
+          condition: { requestDomains: clean, resourceTypes: ['main_frame'] },
+        });
+        addRules.push({
+          id: nextId++,
+          priority: 9,
+          action: { type: 'block' },
+          condition: {
+            requestDomains: clean,
+            resourceTypes: ['sub_frame', 'image', 'media', 'script', 'stylesheet', 'font', 'xmlhttprequest', 'ping', 'other'],
+          },
+        });
+      }
+      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
+      await enforceOnOpenTabs(new Set(clean));
+    } catch (e) {
+      console.error('regras dinâmicas', e);
     }
-    await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
-    await enforceOnOpenTabs(new Set(clean));
   });
-  rulesChain = run.catch((e) => console.error('regras dinâmicas', e));
+  rulesChain = run;
   return run;
 }
 
@@ -234,24 +253,32 @@ async function heartbeat() {
 }
 
 async function handlePair(msg) {
-  const code = String(msg.code ?? '').trim();
+  const code = String(msg?.code ?? '').trim();
   if (!code) return { ok: false, error: 'Digite o código.' };
-  if (msg.consent !== true) return { ok: false, error: 'É preciso aceitar o compartilhamento para vincular.' };
-  const res = await apiFetch('/api/pair', { method: 'POST', body: { code, consent: true, deviceName: 'Chrome' } });
-  if (res.networkError) return { ok: false, error: 'Não foi possível conectar ao servidor. Verifique a internet.' };
+  if (msg?.consent !== true) return { ok: false, error: 'É preciso aceitar o compartilhamento para vincular.' };
+
+  const res = await Promise.race([
+    apiFetch('/api/pair', { method: 'POST', body: { code, consent: true, deviceName: 'Chrome' } }),
+    new Promise((resolve) => setTimeout(() => resolve({ networkError: true }), 8000)),
+  ]);
+
+  if (res.networkError) return { ok: false, error: 'Não foi possível conectar ao servidor (127.0.0.1:3000).' };
   if (!res.ok) return { ok: false, error: res.data?.error ?? 'Não foi possível vincular.' };
+
   const link = {
     deviceToken: res.data.deviceToken,
-    patientName: res.data.patient.displayName,
-    psychologistName: res.data.psychologist.name,
-    clinic: res.data.psychologist.clinic ?? null,
+    patientName: res.data.patient?.displayName ?? 'Paciente',
+    psychologistName: res.data.psychologist?.name ?? 'Profissional',
+    clinic: res.data.psychologist?.clinic ?? null,
     linkedAt: Date.now(),
   };
+
   await enqueue(async () => {
     await markAllSynced();
     await chrome.storage.local.set({ link });
   });
-  await syncCustomBlocks(link.deviceToken);
+
+  syncCustomBlocks(link.deviceToken, { timeoutMs: 2500 }).catch(() => {});
   await setSyncStatus({ lastOkAt: Date.now(), lastError: null });
   return { ok: true };
 }
@@ -276,20 +303,19 @@ async function ensureAlarms() {
     if (!(await chrome.alarms.get(name))) chrome.alarms.create(name, { periodInMinutes });
   }
 }
-ensureAlarms();
+ensureAlarms().catch(() => {});
 chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'sync' || alarm.name === 'sync-soon') syncEvents();
-  else if (alarm.name === 'heartbeat') heartbeat();
+  if (alarm.name === 'sync' || alarm.name === 'sync-soon') syncEvents().catch(() => {});
+  else if (alarm.name === 'heartbeat') heartbeat().catch(() => {});
 });
-chrome.runtime.onStartup.addListener(() => { syncEvents(); });
-chrome.runtime.onInstalled.addListener(() => { syncEvents(); });
+chrome.runtime.onStartup.addListener(() => { syncEvents().catch(() => {}); });
+chrome.runtime.onInstalled.addListener(() => { syncEvents().catch(() => {}); });
 
-// Sincronização rápida ao trocar de aba, focar janela e a cada 3s enquanto o service worker estiver ativo
-chrome.tabs.onActivated.addListener(() => { syncNowFromStorage(); });
+chrome.tabs.onActivated.addListener(() => { syncNowFromStorage().catch(() => {}); });
 chrome.windows.onFocusChanged.addListener((winId) => {
-  if (winId !== chrome.windows.WINDOW_ID_NONE) syncNowFromStorage();
+  if (winId !== chrome.windows.WINDOW_ID_NONE) syncNowFromStorage().catch(() => {});
 });
-setInterval(() => { syncNowFromStorage(); }, FAST_SYNC_INTERVAL_MS);
+setInterval(() => { syncNowFromStorage().catch(() => {}); }, FAST_SYNC_INTERVAL_MS);
 
 /* ---------- Tentativas de acessar sites bloqueados ---------- */
 const lastSite = new Map();
@@ -309,7 +335,6 @@ async function checkBlockedSite(d) {
   let isCustom = matchesDomainSet(cleanHost, new Set(customDomains));
   const isAdult = matchesDomainSet(cleanHost, set);
 
-  // Se ainda não está na lista local, consulta rapidamente o servidor antes de liberar o acesso
   if (!isAdult && !isCustom && stored.link?.deviceToken && Date.now() - lastCustomSyncAt > NAV_SYNC_COOLDOWN_MS) {
     const fresh = await syncCustomBlocks(stored.link.deviceToken, { timeoutMs: 800 });
     if (fresh?.ok && Array.isArray(fresh.domains)) {
@@ -372,7 +397,7 @@ async function checkSearch(details) {
     lastSearch.set(host, now);
     logEvent('search_blocked', host);
   }
-  chrome.tabs.update(details.tabId, { url: chrome.runtime.getURL('blocked-search.html') });
+  chrome.tabs.update(details.tabId, { url: chrome.runtime.getURL('blocked-search.html') }).catch(() => {});
 }
 chrome.webNavigation.onBeforeNavigate.addListener(checkSearch);
 chrome.webNavigation.onHistoryStateUpdated.addListener(checkSearch);
@@ -394,14 +419,35 @@ async function ensureOffscreen() {
   await creating;
 }
 
+function warmupOffscreen() {
+  ensureOffscreen()
+    .then(() => chrome.runtime.sendMessage({ target: 'offscreen', type: 'warmup' }))
+    .catch(() => {});
+}
+warmupOffscreen();
+chrome.webNavigation.onCommitted.addListener((d) => {
+  if (d.frameId === 0 && (d.url.startsWith('http://') || d.url.startsWith('https://'))) {
+    warmupOffscreen();
+  }
+});
+
 async function handleClassify(msg, sender) {
   try {
     await ensureOffscreen();
     const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'classify', src: msg.src });
     if (!r?.ok) return { ok: false };
-    const s = r.scores;
-    const score = (s.Porn || 0) + (s.Hentai || 0) + (s.Sexy || 0);
-    const blocked = score >= BLOCK_THRESHOLD;
+    const s = r.scores || {};
+    const porn = s.Porn || 0;
+    const hentai = s.Hentai || 0;
+    const sexy = s.Sexy || 0;
+    const neutral = s.Neutral || 0;
+
+    const explicit = porn + hentai;
+    const score = explicit + sexy * 0.4;
+    const blocked =
+      neutral < 0.45 &&
+      (explicit >= 0.36 || (explicit >= 0.22 && score >= 0.52));
+
     if (blocked) {
       let host = '';
       try { host = new URL(sender.tab?.url || '').hostname.replace(/^www\./, ''); } catch {}
@@ -415,21 +461,37 @@ async function handleClassify(msg, sender) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === 'warmup') {
+    ensureOffscreen()
+      .then(() => chrome.runtime.sendMessage({ target: 'offscreen', type: 'warmup' }))
+      .then(() => sendResponse({ ok: true }))
+      .catch(() => sendResponse({ ok: false }));
+    return true;
+  }
   if (msg?.type === 'classify' && !msg.target) {
-    handleClassify(msg, sender).then(sendResponse);
+    handleClassify(msg, sender)
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false }));
     return true;
   }
-  const fromPopup = typeof sender.url === 'string' && sender.url.startsWith(chrome.runtime.getURL('popup.html'));
-  if (fromPopup && msg?.type === 'pair') {
-    handlePair(msg).then(sendResponse);
+  if (sender.id === chrome.runtime.id && msg?.type === 'pair') {
+    handlePair(msg)
+      .then(sendResponse)
+      .catch((e) => sendResponse({ ok: false, error: `Erro interno: ${e?.message || e}` }));
     return true;
   }
-  if (fromPopup && msg?.type === 'unlink') {
-    handleUnlink().then(sendResponse);
+  if (sender.id === chrome.runtime.id && msg?.type === 'unlink') {
+    handleUnlink()
+      .then(sendResponse)
+      .catch((e) => sendResponse({ ok: false, error: `Erro interno: ${e?.message || e}` }));
     return true;
   }
-  if (fromPopup && msg?.type === 'syncNow') {
-    chrome.storage.local.get('link').then(({ link }) => syncCustomBlocks(link?.deviceToken)).then(sendResponse);
+  if (sender.id === chrome.runtime.id && msg?.type === 'syncNow') {
+    chrome.storage.local
+      .get('link')
+      .then(({ link }) => syncCustomBlocks(link?.deviceToken))
+      .then(sendResponse)
+      .catch(() => sendResponse({ ok: false, error: 'Falha ao sincronizar.' }));
     return true;
   }
   return false;
